@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Clock, Facebook } from "lucide-react";
+import { GoogleIcon } from "@/components/GoogleRating";
+import { TradingStandardsBadge } from "@/components/TradingStandards";
+import { GOOGLE_PROFILE_URL } from "@/lib/business";
 
 const Footer = () => {
   return (
@@ -16,9 +19,13 @@ const Footer = () => {
               <a href="https://www.facebook.com/guttermatter" target="_blank" rel="noopener noreferrer" aria-label="Gutter Matter on Facebook" className="text-background/80 hover:text-background transition-colors">
                 <Facebook className="w-5 h-5" />
               </a>
+              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" aria-label="Gutter Matter reviews on Google" className="opacity-80 hover:opacity-100 transition-opacity">
+                <GoogleIcon className="w-5 h-5" />
+              </a>
               {/* To add Instagram/LinkedIn: import the icon from lucide-react and copy the
                   Facebook anchor above — keep rel="noopener noreferrer" and the aria-label. */}
             </div>
+            <TradingStandardsBadge className="h-20 mt-6 rounded-md" />
           </div>
 
           {/* Quick Links */}
@@ -75,14 +82,9 @@ const Footer = () => {
               </li>
               <li className="flex items-start">
                 <Phone className="w-5 h-5 mr-2 flex-shrink-0 text-background/80" />
-                <div className="flex flex-col">
-                  <a href="tel:+447586366303" className="text-background/80 hover:text-background transition-colors">
-                    07586366303
-                  </a>
-                  <a href="tel:+441892335951" className="text-background/80 hover:text-background transition-colors">
-                    01892335951
-                  </a>
-                </div>
+                <a href="tel:+447586366303" className="text-background/80 hover:text-background transition-colors">
+                  07586 366303
+                </a>
               </li>
               <li className="flex items-start">
                 <Mail className="w-5 h-5 mr-2 flex-shrink-0 text-background/80" />

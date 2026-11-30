@@ -16,13 +16,16 @@ import {
 } from "lucide-react";
 import FrontImage from '/assets/gutter_matter_website_cover.webp';
 import Seo from "../components/Seo.tsx";
+import GoogleRating from "@/components/GoogleRating";
+import { TradingStandardsBadge } from "@/components/TradingStandards";
+import { TRADING_STANDARDS_TRADER_ID } from "@/lib/business";
 
 const Home = () => {
   return (
     <div className="min-h-screen">
       <Seo
         title="Gutter Cleaning & Repair in Tunbridge Wells | Gutter Matter"
-        description="Professional gutter cleaning, repair and installation in Tunbridge Wells. Fully insured to £5m, Checkatrade approved, 24-hour callout. Free estimates."
+        description="Professional gutter cleaning, repair and installation in Tunbridge Wells. Fully insured to £5m, Trading Standards Checked and Checkatrade approved. Free estimates."
       />
       {/* Hero Section */}
       <section className="relative pt-32 pb-24 overflow-hidden">
@@ -73,22 +76,16 @@ const Home = () => {
               >
                 <a href="tel:+447586366303">
                   <Phone className="w-5 h-5 mr-2" />
-                  Call Now
+                  07586 366303
                 </a>
               </Button>
             </div>
 
-            <p className="mt-6 text-white/90">
-              <a href="tel:+447586366303" className="underline hover:text-primary transition-colors">
-                07586 366303
-              </a>
-              &nbsp;|&nbsp;
-              <a href="tel:+441892335951" className="underline hover:text-primary transition-colors">
-                01892 335951
-              </a>
-            </p>
+            <div className="mt-6 flex justify-center">
+              <GoogleRating variant="light" />
+            </div>
 
-            <div className="mt-10 flex flex-wrap justify-center gap-6 text-sm text-white/90">
+            <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-white/90">
               <div className="flex items-center">
                 <CheckCircle2 className="w-5 h-5 text-green-400 mr-2" />
                 <span>Free Estimates</span>
@@ -100,6 +97,10 @@ const Home = () => {
               <div className="flex items-center">
                 <CheckCircle2 className="w-5 h-5 text-green-400 mr-2" />
                 <span>£5M Insured</span>
+              </div>
+              <div className="flex items-center">
+                <CheckCircle2 className="w-5 h-5 text-green-400 mr-2" />
+                <span>Trading Standards Checked</span>
               </div>
             </div>
           </div>
@@ -118,7 +119,7 @@ const Home = () => {
             <TrustBadge
               icon={BadgeCheck}
               title="Checkatrade Approved"
-              description="3 years on Checkatrade with 12 vetting checks passed"
+              description="Checkatrade member since November 2022 with 12 vetting checks passed"
             />
             <TrustBadge
               icon={Clock}
@@ -130,6 +131,16 @@ const Home = () => {
               title="Full Reports"
               description="Before/after photos and detailed reports for every job"
             />
+          </div>
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-6 text-center sm:text-left">
+            <TradingStandardsBadge className="h-28" />
+            <div>
+              <h3 className="text-lg font-semibold mb-1">Kent Trading Standards Checked</h3>
+              <p className="text-sm text-muted-foreground max-w-sm">
+                Vetted by Kent County Council Trading Standards and monitored throughout our membership.
+                Trader ID {TRADING_STANDARDS_TRADER_ID}.
+              </p>
+            </div>
           </div>
         </div>
       </section>

@@ -58,16 +58,10 @@ const Header = () => {
           </nav>
 
           <div className="hidden lg:flex items-center space-x-4">
-            <div className="flex flex-col text-sm text-muted-foreground">
-              <a href="tel:+447586366303" className="flex items-center hover:text-primary transition-colors">
-                <Phone className="w-4 h-4 mr-2" />
-                07586 366303
-              </a>
-              <a href="tel:+441892335951" className="flex items-center hover:text-primary transition-colors">
-                <Phone className="w-4 h-4 mr-2" />
-                01892 335951
-              </a>
-            </div>
+            <a href="tel:+447586366303" className="flex items-center whitespace-nowrap text-sm text-muted-foreground hover:text-primary transition-colors">
+              <Phone className="w-4 h-4 mr-2" />
+              07586 366303
+            </a>
             <Button asChild variant="default">
               <Link to="/contact">Free Estimate</Link>
             </Button>
@@ -112,13 +106,6 @@ const Header = () => {
                 >
                   <Phone className="w-4 h-4 mr-2" />
                   07586 366303
-                </a>
-                <a
-                  href="tel:+441892335951"
-                  className="flex items-center text-sm text-muted-foreground hover:text-primary transition-colors"
-                >
-                  <Phone className="w-4 h-4 mr-2" />
-                  01892 335951
                 </a>
                 <Button asChild variant="default" className="w-full">
                   <Link to="/contact">Free Estimate</Link>

@@ -16,8 +16,12 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Card, CardContent } from "@/components/ui/card";
-import { Phone, Mail, MapPin, Clock, CheckCircle2 } from "lucide-react";
+import { Label } from "@/components/ui/label";
+import { Phone, Mail, MapPin, Clock, CheckCircle2, ImagePlus, X } from "lucide-react";
 import Seo from "../components/Seo.tsx";
+import GoogleRating from "@/components/GoogleRating";
+import { compressImage } from "@/lib/compressImage";
+import { CHECKATRADE_URL, GOOGLE_PROFILE_URL } from "@/lib/business";
 
 // Vite inlines VITE_-prefixed vars into the bundle at build time, so these are public.
 // That is expected for EmailJS — the account is protected by the allowed-domains list in
@@ -29,6 +33,10 @@ const {
 } = import.meta.env;
 
 const emailjsConfigured = Boolean(PUBLIC_KEY && SERVICE_ID && TEMPLATE_ID);
+
+// Photo attachments need a paid EmailJS plan — see .env.example before switching this on.
+const photoUploadEnabled = import.meta.env.VITE_ENABLE_PHOTO_UPLOAD === "true";
+const MAX_PHOTOS = 3;
 
 if (!emailjsConfigured) {
   // A missing env var yields undefined rather than an error, which would otherwise mean
@@ -43,11 +51,16 @@ const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters").max(100),
   email: z.string().email("Invalid email address").max(255),
   phone: z.string().min(10, "Please enter a valid phone number").max(20),
+  address: z.string().max(200).optional(),
+  // Required so Stoyan can check coverage, but any format is accepted — a strict UK
+  // pattern rejected real customers typing partial or unusual postcodes.
+  postcode: z.string().trim().min(2, "Please enter your postcode").max(10, "Postcode is too long"),
   message: z.string().min(10, "Message must be at least 10 characters").max(1000),
 });
 
 const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [photos, setPhotos] = useState<File[]>([]);
   const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -56,9 +69,23 @@ const Contact = () => {
       name: "",
       email: "",
       phone: "",
+      address: "",
+      postcode: "",
       message: "",
     },
   });
+
+  const handlePhotoChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const selected = Array.from(event.target.files ?? []).filter((f) => f.type.startsWith("image/"));
+    event.target.value = ""; // allow re-selecting the same file after removing it
+    setPhotos((current) => {
+      const next = [...current, ...selected];
+      if (next.length > MAX_PHOTOS) {
+        toast({ title: `You can attach up to ${MAX_PHOTOS} photos`, description: "Extra photos were not added." });
+      }
+      return next.slice(0, MAX_PHOTOS);
+    });
+  };
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     if (!emailjsConfigured) {
@@ -73,17 +100,25 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      await emailjs.send(
-          SERVICE_ID,
-          TEMPLATE_ID,
-          {
-            from_name: values.name,
-            from_email: values.email,
-            phone: values.phone,
-            message: values.message,
-          },
-          { publicKey: PUBLIC_KEY }
-      );
+      const params: Record<string, string> = {
+        from_name: values.name,
+        from_email: values.email,
+        phone: values.phone,
+        address: values.address?.trim() || "Not provided",
+        postcode: values.postcode.trim().toUpperCase(),
+        message: values.message,
+        photo_count: String(photos.length),
+      };
+
+      if (photoUploadEnabled && photos.length > 0) {
+        // Each becomes a Variable Attachment (photo_1..photo_3) in the EmailJS template.
+        const encoded = await Promise.all(photos.map((photo) => compressImage(photo)));
+        encoded.forEach((dataUrl, i) => {
+          params[`photo_${i + 1}`] = dataUrl;
+        });
+      }
+
+      await emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY });
 
       toast({
         title: "Message Sent!",
@@ -91,6 +126,7 @@ const Contact = () => {
       });
 
       form.reset();
+      setPhotos([]);
     } catch (error) {
       console.error(error);
       toast({
@@ -114,9 +150,10 @@ const Contact = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">Contact Us</h1>
-            <p className="text-xl text-muted-foreground">
+            <p className="text-xl text-muted-foreground mb-6">
               Get in touch for your free, no-obligation estimate
             </p>
+            <GoogleRating />
           </div>
         </div>
       </section>
@@ -163,7 +200,33 @@ const Contact = () => {
                       <FormItem>
                         <FormLabel>Phone Number *</FormLabel>
                         <FormControl>
-                          <Input type="tel" placeholder="07586366303" {...field} />
+                          <Input type="tel" placeholder="e.g. 07700 900123" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="address"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Address</FormLabel>
+                        <FormControl>
+                          <Input autoComplete="street-address" placeholder="House number and street, town" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="postcode"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Postcode *</FormLabel>
+                        <FormControl>
+                          <Input autoComplete="postal-code" placeholder="e.g. TN1 2RT" className="uppercase placeholder:normal-case sm:max-w-[200px]" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -186,6 +249,47 @@ const Contact = () => {
                       </FormItem>
                     )}
                   />
+                  {photoUploadEnabled && (
+                    <div className="space-y-2">
+                      <Label htmlFor="photos">Photos (optional)</Label>
+                      <p className="text-sm text-muted-foreground">
+                        Add up to {MAX_PHOTOS} photos of your gutters to help us give an accurate estimate.
+                      </p>
+                      <label
+                        htmlFor="photos"
+                        className="flex cursor-pointer items-center justify-center gap-2 rounded-md border-2 border-dashed px-4 py-6 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                      >
+                        <ImagePlus className="w-5 h-5" />
+                        {photos.length < MAX_PHOTOS ? "Choose photos" : "Maximum photos added"}
+                      </label>
+                      <input
+                        id="photos"
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        className="sr-only"
+                        disabled={photos.length >= MAX_PHOTOS}
+                        onChange={handlePhotoChange}
+                      />
+                      {photos.length > 0 && (
+                        <ul className="space-y-2">
+                          {photos.map((photo, i) => (
+                            <li key={`${photo.name}-${i}`} className="flex items-center justify-between rounded-md bg-secondary px-3 py-2 text-sm">
+                              <span className="truncate mr-2">{photo.name}</span>
+                              <button
+                                type="button"
+                                aria-label={`Remove ${photo.name}`}
+                                className="text-muted-foreground hover:text-destructive"
+                                onClick={() => setPhotos((current) => current.filter((_, idx) => idx !== i))}
+                              >
+                                <X className="w-4 h-4" />
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )}
                   <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
                     {isSubmitting ? "Sending..." : "Send Message"}
                   </Button>
@@ -208,11 +312,8 @@ const Contact = () => {
                     <Phone className="w-6 h-6 text-primary mr-4 flex-shrink-0 mt-1" />
                     <div>
                       <h3 className="font-semibold mb-1">Phone</h3>
-                      <a href="tel:+447586366303" className="text-primary hover:underline block">
-                        07586366303
-                      </a>
-                      <a href="tel:+441892335951" className="text-primary hover:underline block">
-                        01892335951
+                      <a href="tel:+447586366303" className="text-primary hover:underline">
+                        07586 366303
                       </a>
                       <p className="text-sm text-muted-foreground mt-1">24-hour emergency callout available</p>
                     </div>
@@ -259,7 +360,11 @@ const Contact = () => {
                     </li>
                     <li className="flex items-start">
                       <CheckCircle2 className="w-5 h-5 text-success mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-sm">Checkatrade verified (3 years)</span>
+                      <span className="text-sm">Checkatrade member since November 2022</span>
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle2 className="w-5 h-5 text-success mr-2 flex-shrink-0 mt-0.5" />
+                      <span className="text-sm">Kent Trading Standards Checked</span>
                     </li>
                     <li className="flex items-start">
                       <CheckCircle2 className="w-5 h-5 text-success mr-2 flex-shrink-0 mt-0.5" />
@@ -270,12 +375,20 @@ const Contact = () => {
               </Card>
 
               <div className="bg-secondary p-6 rounded-lg">
-                <h3 className="font-semibold text-lg mb-2">Checkatrade Profile</h3>
+                <h3 className="font-semibold text-lg mb-2">Read Our Reviews</h3>
                 <p className="text-muted-foreground mb-4">
-                  View our verified reviews and full business profile on Checkatrade
+                  See what our customers say on Google and Checkatrade
                 </p>
                 <a
-                  href="https://www.checkatrade.com/trades/guttermatterltd"
+                  href={GOOGLE_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline font-semibold block mb-2"
+                >
+                  Visit Our Google Profile →
+                </a>
+                <a
+                  href={CHECKATRADE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary hover:underline font-semibold"
