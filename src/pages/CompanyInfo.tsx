@@ -10,13 +10,14 @@ import {
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Seo from "../components/Seo.tsx";
+import { TRADING_STANDARDS_TRADER_ID } from "@/lib/business";
 
 const CompanyInfo = () => {
   return (
     <div className="min-h-screen pt-20">
       <Seo
         title="Company Information & Insurance | Gutter Matter Ltd"
-        description="Company details for Gutter Matter Ltd: £5m insurance cover, Checkatrade vetting, service areas across Kent and London, opening hours and payment methods."
+        description="Company details for Gutter Matter Ltd: £5m insurance cover, Trading Standards Checked, Checkatrade vetting, service areas across Kent and London, opening hours and payment methods."
       />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-primary/10 via-background to-background py-20">
@@ -94,7 +95,14 @@ const CompanyInfo = () => {
                   <CheckCircle2 className="w-5 h-5 text-success mr-3 flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold">Checkatrade Member</p>
-                    <p className="text-muted-foreground">3 Years (12 vetting checks passed)</p>
+                    <p className="text-muted-foreground">Member since November 2022 (12 vetting checks passed)</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <CheckCircle2 className="w-5 h-5 text-success mr-3 flex-shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold">Kent Trading Standards Checked</p>
+                    <p className="text-muted-foreground">Approved member, Trader ID {TRADING_STANDARDS_TRADER_ID}</p>
                   </div>
                 </div>
                 <div className="flex items-start">
@@ -148,8 +156,8 @@ const CompanyInfo = () => {
                 <div className="flex items-start">
                   <Clock className="w-5 h-5 text-primary mr-3 flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold">Standard Hours</p>
-                    <p className="text-muted-foreground">Monday - Saturday: 8:00 AM - 6:00 PM</p>
+                    <p className="font-semibold">Opening Hours</p>
+                    <p className="text-muted-foreground">Open 24 hours, 7 days a week</p>
                   </div>
                 </div>
                 <div className="flex items-start">
@@ -182,11 +190,8 @@ const CompanyInfo = () => {
                 <CardContent className="pt-6 text-center">
                   <Phone className="w-8 h-8 text-primary mx-auto mb-3" />
                   <p className="font-semibold mb-2">Call Us</p>
-                  <a href="tel:+447586366303" className="text-primary hover:underline block">
-                    07586366303
-                  </a>
-                  <a href="tel:+441892335951" className="text-primary hover:underline block">
-                    01892335951
+                  <a href="tel:+447586366303" className="text-primary hover:underline">
+                    07586 366303
                   </a>
                 </CardContent>
               </Card>
@@ -227,7 +232,13 @@ const CompanyInfo = () => {
                 <li className="flex items-start">
                   <CheckCircle2 className="w-6 h-6 text-success mr-3 flex-shrink-0 mt-0.5" />
                   <span className="text-lg">
-                    <strong>Checkatrade Verified:</strong> 3 years membership with 12 comprehensive vetting checks passed
+                    <strong>Checkatrade Verified:</strong> Member since November 2022 with 12 comprehensive vetting checks passed
+                  </span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-6 h-6 text-success mr-3 flex-shrink-0 mt-0.5" />
+                  <span className="text-lg">
+                    <strong>Trading Standards Checked:</strong> Vetted and continuously monitored by Kent County Council Trading Standards
                   </span>
                 </li>
                 <li className="flex items-start">

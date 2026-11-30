@@ -18,6 +18,8 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Phone, Mail, MapPin, Clock, CheckCircle2 } from "lucide-react";
 import Seo from "../components/Seo.tsx";
+import GoogleRating from "@/components/GoogleRating";
+import { CHECKATRADE_URL, GOOGLE_PROFILE_URL } from "@/lib/business";
 
 // Vite inlines VITE_-prefixed vars into the bundle at build time, so these are public.
 // That is expected for EmailJS — the account is protected by the allowed-domains list in
@@ -43,6 +45,10 @@ const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters").max(100),
   email: z.string().email("Invalid email address").max(255),
   phone: z.string().min(10, "Please enter a valid phone number").max(20),
+  address: z.string().max(200).optional(),
+  // Required so Stoyan can check coverage, but any format is accepted — a strict UK
+  // pattern rejected real customers typing partial or unusual postcodes.
+  postcode: z.string().trim().min(2, "Please enter your postcode").max(10, "Postcode is too long"),
   message: z.string().min(10, "Message must be at least 10 characters").max(1000),
 });
 
@@ -56,6 +62,8 @@ const Contact = () => {
       name: "",
       email: "",
       phone: "",
+      address: "",
+      postcode: "",
       message: "",
     },
   });
@@ -74,15 +82,17 @@ const Contact = () => {
 
     try {
       await emailjs.send(
-          SERVICE_ID,
-          TEMPLATE_ID,
-          {
-            from_name: values.name,
-            from_email: values.email,
-            phone: values.phone,
-            message: values.message,
-          },
-          { publicKey: PUBLIC_KEY }
+        SERVICE_ID,
+        TEMPLATE_ID,
+        {
+          from_name: values.name,
+          from_email: values.email,
+          phone: values.phone,
+          address: values.address?.trim() || "Not provided",
+          postcode: values.postcode.trim().toUpperCase(),
+          message: values.message,
+        },
+        { publicKey: PUBLIC_KEY },
       );
 
       toast({
@@ -114,9 +124,10 @@ const Contact = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">Contact Us</h1>
-            <p className="text-xl text-muted-foreground">
+            <p className="text-xl text-muted-foreground mb-6">
               Get in touch for your free, no-obligation estimate
             </p>
+            <GoogleRating />
           </div>
         </div>
       </section>
@@ -163,7 +174,33 @@ const Contact = () => {
                       <FormItem>
                         <FormLabel>Phone Number *</FormLabel>
                         <FormControl>
-                          <Input type="tel" placeholder="07586366303" {...field} />
+                          <Input type="tel" placeholder="e.g. 07700 900123" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="address"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Address</FormLabel>
+                        <FormControl>
+                          <Input autoComplete="street-address" placeholder="House number and street, town" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="postcode"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Postcode *</FormLabel>
+                        <FormControl>
+                          <Input autoComplete="postal-code" placeholder="e.g. TN1 2RT" className="uppercase placeholder:normal-case sm:max-w-[200px]" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -208,11 +245,8 @@ const Contact = () => {
                     <Phone className="w-6 h-6 text-primary mr-4 flex-shrink-0 mt-1" />
                     <div>
                       <h3 className="font-semibold mb-1">Phone</h3>
-                      <a href="tel:+447586366303" className="text-primary hover:underline block">
-                        07586366303
-                      </a>
-                      <a href="tel:+441892335951" className="text-primary hover:underline block">
-                        01892335951
+                      <a href="tel:+447586366303" className="text-primary hover:underline">
+                        07586 366303
                       </a>
                       <p className="text-sm text-muted-foreground mt-1">24-hour emergency callout available</p>
                     </div>
@@ -238,8 +272,8 @@ const Contact = () => {
                     <Clock className="w-6 h-6 text-primary mr-4 flex-shrink-0 mt-1" />
                     <div>
                       <h3 className="font-semibold mb-1">Working Hours</h3>
-                      <p className="text-muted-foreground">Monday - Saturday: 8:00 AM - 6:00 PM</p>
-                      <p className="text-sm text-muted-foreground mt-1">Emergency services available 24/7</p>
+                      <p className="text-muted-foreground">Open 24 hours, 7 days a week</p>
+                      <p className="text-sm text-muted-foreground mt-1">Emergency callouts welcome at any time</p>
                     </div>
                   </div>
                 </CardContent>
@@ -259,7 +293,11 @@ const Contact = () => {
                     </li>
                     <li className="flex items-start">
                       <CheckCircle2 className="w-5 h-5 text-success mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-sm">Checkatrade verified (3 years)</span>
+                      <span className="text-sm">Checkatrade member since November 2022</span>
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle2 className="w-5 h-5 text-success mr-2 flex-shrink-0 mt-0.5" />
+                      <span className="text-sm">Kent Trading Standards Checked</span>
                     </li>
                     <li className="flex items-start">
                       <CheckCircle2 className="w-5 h-5 text-success mr-2 flex-shrink-0 mt-0.5" />
@@ -270,12 +308,20 @@ const Contact = () => {
               </Card>
 
               <div className="bg-secondary p-6 rounded-lg">
-                <h3 className="font-semibold text-lg mb-2">Checkatrade Profile</h3>
+                <h3 className="font-semibold text-lg mb-2">Read Our Reviews</h3>
                 <p className="text-muted-foreground mb-4">
-                  View our verified reviews and full business profile on Checkatrade
+                  See what our customers say on Google and Checkatrade
                 </p>
                 <a
-                  href="https://www.checkatrade.com/trades/guttermatterltd"
+                  href={GOOGLE_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline font-semibold block mb-2"
+                >
+                  Visit Our Google Profile →
+                </a>
+                <a
+                  href={CHECKATRADE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary hover:underline font-semibold"

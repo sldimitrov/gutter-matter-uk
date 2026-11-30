@@ -1,12 +1,14 @@
 import { Badge, Shield, Award, Users, CheckCircle2 } from "lucide-react";
 import Seo from "../components/Seo.tsx";
+import { AccreditationCertificate, TradingStandardsBadge } from "@/components/TradingStandards";
+import { TRADING_STANDARDS_TRADER_ID } from "@/lib/business";
 
 const About = () => {
   return (
     <div className="min-h-screen pt-20">
       <Seo
         title="About Gutter Matter Ltd | Tunbridge Wells Guttering Experts"
-        description="Gutter Matter Ltd is a Checkatrade-approved guttering company in Tunbridge Wells, serving Kent and London. Fully insured to £5m, domestic and commercial."
+        description="Gutter Matter Ltd is a Trading Standards Checked and Checkatrade-approved guttering company in Tunbridge Wells, serving Kent and London. Fully insured to £5m."
       />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-primary/10 via-background to-background py-20">
@@ -40,7 +42,7 @@ const About = () => {
                   Every home and building is treated with the same care and attention we would give our own. Clean, tidy workmanship and clear communication come as standard.
                 </p>
                 <p className="text-muted-foreground mb-2">
-                  Over the past three years on Checkatrade, we’ve worked hard to earn a strong reputation for reliability and quality. After successfully passing 12 comprehensive vetting checks, we’re proud to be recognised as a trusted specialist.
+                  As a Checkatrade member since November 2022, we’ve worked hard to earn a strong reputation for reliability and quality. After successfully passing 12 comprehensive vetting checks, we’re proud to be recognised as a trusted specialist.
                 </p>
                 <p className="text-muted-foreground mb-2">
                   We also provide professional internal gutter cleaning for residential and commercial properties - safely completed without the need for scaffolding. Every job includes before-and-after photos and a full report, giving you complete peace of mind.
@@ -58,7 +60,11 @@ const About = () => {
                   </li>
                   <li className="flex items-start">
                     <CheckCircle2 className="w-6 h-6 text-success mr-3 flex-shrink-0 mt-0.5" />
-                    <span><strong>Checkatrade Member:</strong> 3 Years</span>
+                    <span><strong>Checkatrade Member:</strong> Since November 2022</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle2 className="w-6 h-6 text-success mr-3 flex-shrink-0 mt-0.5" />
+                    <span><strong>Trading Standards:</strong> Kent TSC approved (Trader ID {TRADING_STANDARDS_TRADER_ID})</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle2 className="w-6 h-6 text-success mr-3 flex-shrink-0 mt-0.5" />
@@ -74,7 +80,7 @@ const About = () => {
                   </li>
                   <li className="flex items-start">
                     <CheckCircle2 className="w-6 h-6 text-success mr-3 flex-shrink-0 mt-0.5" />
-                    <span><strong>Availability:</strong> 24-Hour Emergency Callout</span>
+                    <span><strong>Availability:</strong> Open 24/7, including emergency callouts</span>
                   </li>
                 </ul>
               </div>
@@ -148,8 +154,8 @@ const About = () => {
                   <div className="text-sm text-muted-foreground">Vetting Checks Passed</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-primary mb-2">3</div>
-                  <div className="text-sm text-muted-foreground">Years on Checkatrade</div>
+                  <div className="text-3xl font-bold text-primary mb-2">Nov 2022</div>
+                  <div className="text-sm text-muted-foreground">Checkatrade Member Since</div>
                 </div>
                 <div className="text-center">
                   <div className="text-3xl font-bold text-primary mb-2">£5M</div>
@@ -167,6 +173,25 @@ const About = () => {
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trading Standards Section */}
+      <section className="py-20 bg-secondary">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+            <div className="text-center md:text-left">
+              <TradingStandardsBadge className="h-32 mx-auto md:mx-0 mb-6" />
+              <h2 className="text-3xl font-bold mb-4">Trading Standards Checked</h2>
+              <p className="text-muted-foreground mb-4">
+                We're an approved member of Kent County Council's Trading Standards Checked scheme.
+                All members are checked and vetted by Trading Standards, and monitored continuously
+                throughout their membership.
+              </p>
+              <p className="font-semibold">Trader ID: {TRADING_STANDARDS_TRADER_ID}</p>
+            </div>
+            <AccreditationCertificate />
           </div>
         </div>
       </section>
