@@ -80,7 +80,7 @@ const About = () => {
                   </li>
                   <li className="flex items-start">
                     <CheckCircle2 className="w-6 h-6 text-success mr-3 flex-shrink-0 mt-0.5" />
-                    <span><strong>Availability:</strong> 24-Hour Emergency Callout</span>
+                    <span><strong>Availability:</strong> Open 24/7, including emergency callouts</span>
                   </li>
                 </ul>
               </div>

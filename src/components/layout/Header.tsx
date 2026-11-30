@@ -16,6 +16,12 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Close the mobile menu after any navigation, so a link without its own onClick
+  // (or one added later) can't leave the menu open over the new page.
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location.pathname]);
+
   const navLinks = [
     { to: "/", label: "Home" },
     { to: "/about", label: "About" },
@@ -108,7 +114,9 @@ const Header = () => {
                   07586 366303
                 </a>
                 <Button asChild variant="default" className="w-full">
-                  <Link to="/contact">Free Estimate</Link>
+                  <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)}>
+                    Free Estimate
+                  </Link>
                 </Button>
               </div>
             </nav>

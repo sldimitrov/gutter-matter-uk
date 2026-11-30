@@ -156,8 +156,8 @@ const CompanyInfo = () => {
                 <div className="flex items-start">
                   <Clock className="w-5 h-5 text-primary mr-3 flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold">Standard Hours</p>
-                    <p className="text-muted-foreground">Monday - Saturday: 8:00 AM - 6:00 PM</p>
+                    <p className="font-semibold">Opening Hours</p>
+                    <p className="text-muted-foreground">Open 24 hours, 7 days a week</p>
                   </div>
                 </div>
                 <div className="flex items-start">

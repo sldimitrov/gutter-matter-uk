@@ -16,11 +16,9 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Card, CardContent } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { Phone, Mail, MapPin, Clock, CheckCircle2, ImagePlus, X } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, CheckCircle2 } from "lucide-react";
 import Seo from "../components/Seo.tsx";
 import GoogleRating from "@/components/GoogleRating";
-import { compressImage } from "@/lib/compressImage";
 import { CHECKATRADE_URL, GOOGLE_PROFILE_URL } from "@/lib/business";
 
 // Vite inlines VITE_-prefixed vars into the bundle at build time, so these are public.
@@ -33,10 +31,6 @@ const {
 } = import.meta.env;
 
 const emailjsConfigured = Boolean(PUBLIC_KEY && SERVICE_ID && TEMPLATE_ID);
-
-// Photo attachments need a paid EmailJS plan — see .env.example before switching this on.
-const photoUploadEnabled = import.meta.env.VITE_ENABLE_PHOTO_UPLOAD === "true";
-const MAX_PHOTOS = 3;
 
 if (!emailjsConfigured) {
   // A missing env var yields undefined rather than an error, which would otherwise mean
@@ -60,7 +54,6 @@ const formSchema = z.object({
 
 const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [photos, setPhotos] = useState<File[]>([]);
   const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -75,18 +68,6 @@ const Contact = () => {
     },
   });
 
-  const handlePhotoChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const selected = Array.from(event.target.files ?? []).filter((f) => f.type.startsWith("image/"));
-    event.target.value = ""; // allow re-selecting the same file after removing it
-    setPhotos((current) => {
-      const next = [...current, ...selected];
-      if (next.length > MAX_PHOTOS) {
-        toast({ title: `You can attach up to ${MAX_PHOTOS} photos`, description: "Extra photos were not added." });
-      }
-      return next.slice(0, MAX_PHOTOS);
-    });
-  };
-
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     if (!emailjsConfigured) {
       toast({
@@ -100,25 +81,19 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      const params: Record<string, string> = {
-        from_name: values.name,
-        from_email: values.email,
-        phone: values.phone,
-        address: values.address?.trim() || "Not provided",
-        postcode: values.postcode.trim().toUpperCase(),
-        message: values.message,
-        photo_count: String(photos.length),
-      };
-
-      if (photoUploadEnabled && photos.length > 0) {
-        // Each becomes a Variable Attachment (photo_1..photo_3) in the EmailJS template.
-        const encoded = await Promise.all(photos.map((photo) => compressImage(photo)));
-        encoded.forEach((dataUrl, i) => {
-          params[`photo_${i + 1}`] = dataUrl;
-        });
-      }
-
-      await emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY });
+      await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        {
+          from_name: values.name,
+          from_email: values.email,
+          phone: values.phone,
+          address: values.address?.trim() || "Not provided",
+          postcode: values.postcode.trim().toUpperCase(),
+          message: values.message,
+        },
+        { publicKey: PUBLIC_KEY },
+      );
 
       toast({
         title: "Message Sent!",
@@ -126,7 +101,6 @@ const Contact = () => {
       });
 
       form.reset();
-      setPhotos([]);
     } catch (error) {
       console.error(error);
       toast({
@@ -249,47 +223,6 @@ const Contact = () => {
                       </FormItem>
                     )}
                   />
-                  {photoUploadEnabled && (
-                    <div className="space-y-2">
-                      <Label htmlFor="photos">Photos (optional)</Label>
-                      <p className="text-sm text-muted-foreground">
-                        Add up to {MAX_PHOTOS} photos of your gutters to help us give an accurate estimate.
-                      </p>
-                      <label
-                        htmlFor="photos"
-                        className="flex cursor-pointer items-center justify-center gap-2 rounded-md border-2 border-dashed px-4 py-6 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-                      >
-                        <ImagePlus className="w-5 h-5" />
-                        {photos.length < MAX_PHOTOS ? "Choose photos" : "Maximum photos added"}
-                      </label>
-                      <input
-                        id="photos"
-                        type="file"
-                        accept="image/*"
-                        multiple
-                        className="sr-only"
-                        disabled={photos.length >= MAX_PHOTOS}
-                        onChange={handlePhotoChange}
-                      />
-                      {photos.length > 0 && (
-                        <ul className="space-y-2">
-                          {photos.map((photo, i) => (
-                            <li key={`${photo.name}-${i}`} className="flex items-center justify-between rounded-md bg-secondary px-3 py-2 text-sm">
-                              <span className="truncate mr-2">{photo.name}</span>
-                              <button
-                                type="button"
-                                aria-label={`Remove ${photo.name}`}
-                                className="text-muted-foreground hover:text-destructive"
-                                onClick={() => setPhotos((current) => current.filter((_, idx) => idx !== i))}
-                              >
-                                <X className="w-4 h-4" />
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  )}
                   <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
                     {isSubmitting ? "Sending..." : "Send Message"}
                   </Button>
@@ -339,8 +272,8 @@ const Contact = () => {
                     <Clock className="w-6 h-6 text-primary mr-4 flex-shrink-0 mt-1" />
                     <div>
                       <h3 className="font-semibold mb-1">Working Hours</h3>
-                      <p className="text-muted-foreground">Monday - Saturday: 8:00 AM - 6:00 PM</p>
-                      <p className="text-sm text-muted-foreground mt-1">Emergency services available 24/7</p>
+                      <p className="text-muted-foreground">Open 24 hours, 7 days a week</p>
+                      <p className="text-sm text-muted-foreground mt-1">Emergency callouts welcome at any time</p>
                     </div>
                   </div>
                 </CardContent>
