@@ -3,7 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/assets/favicon.ico">
+    <!-- Browsers that understand SVG use it; others fall back to the .ico (16/32/48px).
+         Source shapes live in public/favicon.svg — regenerate the .ico/.png from it if it changes. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#2F4EF6">
     <meta name="author" content="Gutter Matter Ltd" />
 
     <!--
