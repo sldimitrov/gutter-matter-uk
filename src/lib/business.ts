@@ -12,5 +12,13 @@ export const CHECKATRADE_URL = "https://www.checkatrade.com/trades/guttermatterl
 export const CHECKATRADE_RATING = "9.7";
 export const CHECKATRADE_REVIEW_COUNT = 61;
 
+// Statutory company details (Companies Act 2006 / Company Regulations 2015 require these on
+// the website). Verified on Companies House on 1 Dec 2026 — keep them exactly as registered.
+export const COMPANY_LEGAL_NAME = "GUTTERMATTER LTD";
+export const COMPANY_NUMBER = "14198334";
+export const COMPANY_REGISTERED_OFFICE = "32 Norman Road, Tunbridge Wells, England, TN1 2RT";
+export const COMPANY_REGISTERED_IN = "England and Wales";
+export const CONTACT_EMAIL = "info@guttermatter.com";
+
 // Kent County Council "Trading Standards Checked" scheme membership.
 export const TRADING_STANDARDS_TRADER_ID = "K1049";

@@ -2,7 +2,13 @@ import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Clock, Facebook } from "lucide-react";
 import { GoogleIcon } from "@/components/GoogleRating";
 import { TradingStandardsBadge } from "@/components/TradingStandards";
-import { GOOGLE_PROFILE_URL } from "@/lib/business";
+import {
+  COMPANY_LEGAL_NAME,
+  COMPANY_NUMBER,
+  COMPANY_REGISTERED_IN,
+  COMPANY_REGISTERED_OFFICE,
+  GOOGLE_PROFILE_URL,
+} from "@/lib/business";
 
 const Footer = () => {
   return (
@@ -102,6 +108,15 @@ const Footer = () => {
 
         <div className="border-t border-background/20 mt-8 pt-8 text-center text-sm text-background/80">
           <p>&copy; {new Date().getFullYear()} Gutter Matter Ltd. All rights reserved. VAT-free. Fully Insured to £5,000,000.</p>
+          <p className="mt-2 text-xs text-background/60">
+            {COMPANY_LEGAL_NAME} is a private limited company registered in {COMPANY_REGISTERED_IN}, company
+            number {COMPANY_NUMBER}. Registered office: {COMPANY_REGISTERED_OFFICE}.
+          </p>
+          <p className="mt-2 text-xs">
+            <Link to="/privacy" className="text-background/60 hover:text-background underline transition-colors">
+              Privacy Notice
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

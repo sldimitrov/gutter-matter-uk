@@ -1,5 +1,6 @@
 import emailjs from "@emailjs/browser";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -226,6 +227,13 @@ const Contact = () => {
                   <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
                     {isSubmitting ? "Sending..." : "Send Message"}
                   </Button>
+                  <p className="text-xs text-muted-foreground text-center">
+                    We'll only use your details to reply to your enquiry. See our{" "}
+                    <Link to="/privacy" className="text-primary hover:underline">
+                      Privacy Notice
+                    </Link>
+                    .
+                  </p>
                 </form>
               </Form>
             </div>
