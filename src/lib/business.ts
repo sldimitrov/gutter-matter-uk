@@ -3,6 +3,8 @@
 // several pages and should never drift apart.
 
 export const GOOGLE_PROFILE_URL = "https://share.google/r0ZVxoTUH19qpL74Q";
+// Opens Google's "write a review" box directly (from the Business Profile's "Ask for reviews").
+export const GOOGLE_REVIEW_URL = "https://g.page/r/CfkOsamNzdo6EBM/review";
 export const GOOGLE_RATING = "5.0";
 export const GOOGLE_REVIEW_COUNT = 50;
 

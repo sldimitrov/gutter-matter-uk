@@ -10,6 +10,7 @@ import {
   CHECKATRADE_URL,
   GOOGLE_PROFILE_URL,
   GOOGLE_REVIEW_COUNT,
+  GOOGLE_REVIEW_URL,
 } from "@/lib/business";
 
 // Real reviews copied word-for-word from the Google Business Profile (November 2026).
@@ -132,7 +133,7 @@ const Reviews = () => {
                 </a>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer">
+                <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer">
                   Leave us a Google review
                 </a>
               </Button>
