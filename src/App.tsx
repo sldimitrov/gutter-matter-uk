@@ -16,6 +16,7 @@ import Gallery from "./pages/Gallery";
 import Reviews from "./pages/Reviews";
 import CompanyInfo from "./pages/CompanyInfo";
 import Contact from "./pages/Contact";
+import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -64,6 +65,7 @@ export const routes: RouteRecord[] = [
       { path: "reviews", element: <Reviews /> },
       { path: "company-info", element: <CompanyInfo /> },
       { path: "contact", element: <Contact /> },
+      { path: "privacy", element: <Privacy /> },
       // Catch-all: not a static path, so it is not prerendered as its own file.
       // It handles unknown URLs client-side after hydration.
       { path: "*", element: <NotFound /> },

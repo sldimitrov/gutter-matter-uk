@@ -19,6 +19,18 @@ import Seo from "../components/Seo.tsx";
 import GoogleRating from "@/components/GoogleRating";
 import { TradingStandardsBadge } from "@/components/TradingStandards";
 import { TRADING_STANDARDS_TRADER_ID } from "@/lib/business";
+import ReviewCard from "@/components/ReviewCard";
+import googleReviews from "@/data/googleReviews";
+import galleryItems from "@/gallery/galleryItems";
+
+// The first three reviews in src/data/googleReviews.ts are the featured ones.
+const featuredReviews = googleReviews.slice(0, 3);
+
+// Before/after shots only — they show the result at a glance. Picked by gallery item id.
+const RECENT_WORK_IDS = [1, 5, 6];
+const recentWork = RECENT_WORK_IDS.map((id) => galleryItems.find((item) => item.id === id)).filter(
+  (item): item is (typeof galleryItems)[number] => Boolean(item),
+);
 
 const Home = () => {
   return (
@@ -229,6 +241,68 @@ const Home = () => {
                   </p>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Reviews */}
+      <section className="py-20">
+        <div className="container mx-auto px-4">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">What Our Customers Say</h2>
+              <GoogleRating />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {featuredReviews.map((review) => (
+                <ReviewCard key={review.name} review={review} />
+              ))}
+            </div>
+            <div className="text-center mt-10">
+              <Button asChild size="lg" variant="outline">
+                <Link to="/reviews">Read More Reviews</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Recent Work */}
+      <section className="py-20 bg-secondary">
+        <div className="container mx-auto px-4">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Recent Work</h2>
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                Every job is photographed before and after, so you can see exactly what was done
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {recentWork.map((item) => (
+                <Link
+                  key={item.id}
+                  to="/gallery"
+                  className="group block overflow-hidden rounded-lg border bg-background shadow-sm transition-shadow hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <img
+                    src={item.front}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                  <div className="p-4">
+                    <h3 className="font-semibold text-lg mb-1">{item.title}</h3>
+                    <p className="text-sm text-muted-foreground">{item.location}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <div className="text-center mt-10">
+              <Button asChild size="lg" variant="outline">
+                <Link to="/gallery">View Full Gallery</Link>
+              </Button>
             </div>
           </div>
         </div>

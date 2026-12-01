@@ -14,6 +14,7 @@ const PRIORITIES: Record<string, string> = {
   "/reviews": "0.8",
   "/gallery": "0.7",
   "/company-info": "0.5",
+  "/privacy": "0.2",
 };
 
 /** Walk dist/ and turn every emitted .html file into the URL it will be served at. */

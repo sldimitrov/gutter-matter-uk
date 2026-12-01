@@ -1,9 +1,10 @@
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Star, Quote } from "lucide-react";
+import { Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo.tsx";
 import GoogleRating, { GoogleIcon } from "@/components/GoogleRating";
+import ReviewCard from "@/components/ReviewCard";
+import googleReviews from "@/data/googleReviews";
 import {
   CHECKATRADE_RATING,
   CHECKATRADE_REVIEW_COUNT,
@@ -12,56 +13,6 @@ import {
   GOOGLE_REVIEW_COUNT,
   GOOGLE_REVIEW_URL,
 } from "@/lib/business";
-
-// Real reviews copied word-for-word from the Google Business Profile (November 2026).
-// Only add reviews that exist publicly on Google/Checkatrade — never edit their wording.
-const googleReviews = [
-  {
-    name: "Chris Poulter",
-    rating: 5,
-    text: "Highly professional, great quality service, lots of communication at every stage. Highly recommended and will definitely use again.",
-  },
-  {
-    name: "Sophie Banning",
-    rating: 5,
-    text: "Stoyan did a very careful and thorough job of both fixing my broken gutter and cleaning all my gutters. I would highly recommend him.",
-  },
-  {
-    name: "Peter Russell",
-    rating: 5,
-    text: "Excellent gutter cleaning service from Stoyan. No mess (he uses a giant vacuum) and proof of the before and after using a camera attached to the equipment. Value for money and he turned up as agreed. Highly recommend.",
-  },
-  {
-    name: "Greg Lyons",
-    rating: 5,
-    text: "Stoyan did a great job. Good communications beforehand, arrived on time and was very professional with before and after photos. All left clean and tidy. Highly recommended.",
-  },
-  {
-    name: "Mariusz",
-    rating: 5,
-    text: "Great service and good price. It was raining on the day but it did not deter Stoyan from undertaking the work and completing it to high standard. Highly recommend.",
-  },
-  {
-    name: "Caroline Garrett",
-    rating: 5,
-    text: "Stoyan cleaned my gutters 2 years ago & did such a brilliant job at a reasonable price, I recommended GutterMatter to my neighbour. We had our gutters, facias & windows cleaned & they did a brilliant job. My neighbour was very pleased too.",
-  },
-  {
-    name: "James Spiers",
-    rating: 5,
-    text: "Stoyan did a great job cleaning our conservatory and windows. Very clear communication, arrived on time, and left the house looking great! Will be using again!",
-  },
-  {
-    name: "Eva Wright",
-    rating: 5,
-    text: "Stoyan cleaned our gutters, fascia and soffits today. Gutters were full of moss and all surfaces covered in green algae. Now it all looks fantastic and back to its original white. Stoyan has always done an excellent job for us, great value for money as well.",
-  },
-  {
-    name: "Adriaan Mattheus",
-    rating: 5,
-    text: "Stoyan is very professional, friendly and honest and with a great manner about him. No frills, straightforward and great job at good price. He takes pride in his work and I can thoroughly recommend him. He cleaned our gutters, showing pictures of the results plus cleaned our soffits&fascias, all for a good price & in good time! Thank you Stoyan!",
-  },
-];
 
 const Reviews = () => {
   return (
@@ -105,24 +56,7 @@ const Reviews = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {googleReviews.map((review) => (
-                <Card key={review.name} className="hover:shadow-lg transition-shadow duration-300 flex flex-col">
-                  <CardContent className="p-6 flex flex-col flex-1">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex" aria-label={`${review.rating} out of 5 stars`}>
-                        {[...Array(review.rating)].map((_, i) => (
-                          <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
-                        ))}
-                      </div>
-                      <GoogleIcon className="w-5 h-5" />
-                    </div>
-                    <Quote className="w-8 h-8 text-primary/20 mb-3" />
-                    <p className="text-muted-foreground mb-4 flex-1">{review.text}</p>
-                    <div className="border-t pt-4">
-                      <p className="font-semibold">{review.name}</p>
-                      <p className="text-xs text-muted-foreground mt-1">Google review · 2026</p>
-                    </div>
-                  </CardContent>
-                </Card>
+                <ReviewCard key={review.name} review={review} />
               ))}
             </div>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12">
