@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { TRADING_STANDARDS_TRADER_ID } from "@/lib/business";
 import BadgeImage from "/assets/trading-standards-checked.png";
 import CertificateImage from "/assets/trading-standards-certificate.webp";
+import { settings } from "@/content";
 
-const BADGE_ALT = `Kent County Council Trading Standards Checked – Trader ID ${TRADING_STANDARDS_TRADER_ID}`;
+const BADGE_ALT = `Kent County Council Trading Standards Checked – Trader ID ${settings.tradingStandardsTraderId}`;
 
 /** The Kent County Council "Trading Standards Checked" logo. Size it with `className` (e.g. "h-24 w-auto"). */
 export const TradingStandardsBadge = ({ className }: { className?: string }) => (
@@ -23,7 +23,7 @@ export const TradingStandardsBadge = ({ className }: { className?: string }) => 
 /** Certificate thumbnail that opens the full-size certificate in a dialog. */
 export const AccreditationCertificate = ({ className }: { className?: string }) => {
   const [open, setOpen] = useState(false);
-  const title = `Trading Standards Checked – Certificate of Accreditation (Trader ID ${TRADING_STANDARDS_TRADER_ID})`;
+  const title = `Trading Standards Checked – Certificate of Accreditation (Trader ID ${settings.tradingStandardsTraderId})`;
 
   return (
     <>

@@ -3,9 +3,6 @@ import { Button } from "@/components/ui/button";
 import ServiceCard from "@/components/ServiceCard";
 import TrustBadge from "@/components/TrustBadge";
 import {
-  Droplets,
-  Wrench,
-  Home as HomeIcon,
   Shield,
   Clock,
   BadgeCheck,
@@ -18,19 +15,16 @@ import FrontImage from '/assets/gutter_matter_website_cover.webp';
 import Seo from "../components/Seo.tsx";
 import GoogleRating from "@/components/GoogleRating";
 import { TradingStandardsBadge } from "@/components/TradingStandards";
-import { TRADING_STANDARDS_TRADER_ID } from "@/lib/business";
 import ReviewCard from "@/components/ReviewCard";
-import googleReviews from "@/data/googleReviews";
-import galleryItems from "@/gallery/galleryItems";
+import AreaList from "@/components/AreaList";
+import { coverAlt, galleryProjects, home, phoneHref, reviews, services, settings } from "@/content";
+import { serviceIcons } from "@/content/icons";
 
-// The first three reviews in src/data/googleReviews.ts are the featured ones.
-const featuredReviews = googleReviews.slice(0, 3);
-
-// Before/after shots only — they show the result at a glance. Picked by gallery item id.
-const RECENT_WORK_IDS = [1, 5, 6];
-const recentWork = RECENT_WORK_IDS.map((id) => galleryItems.find((item) => item.id === id)).filter(
-  (item): item is (typeof galleryItems)[number] => Boolean(item),
-);
+// The first three reviews in content/reviews.json are the featured ones.
+const featuredReviews = reviews.slice(0, 3);
+const featuredServices = services.filter((service) => service.featured);
+// The three newest projects ticked "Show on home page" in the CMS.
+const recentWork = galleryProjects.filter((project) => project.featured).slice(0, 3);
 
 const Home = () => {
   return (
@@ -66,14 +60,11 @@ const Home = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center text-white">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-              Professional Gutter Cleaning & Repair in{" "}
-              <span className="text-primary">Tunbridge Wells</span>
+              {home.heroTitle}{" "}
+              <span className="text-primary">{home.heroTitleHighlight}</span>
             </h1>
 
-            <p className="text-xl mb-8 max-w-2xl mx-auto text-white/90">
-              Expert gutter cleaning, repair, and installation.
-              Fully insured up to £5,000,000 with 24-hour callout available.
-            </p>
+            <p className="text-xl mb-8 max-w-2xl mx-auto text-white/90">{home.heroSubtitle}</p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild size="lg" className="text-lg px-8">
@@ -86,9 +77,9 @@ const Home = () => {
                   variant="outline"
                   className="text-lg px-8 border-white text-white bg-transparent hover:bg-white hover:text-black"
               >
-                <a href="tel:+447586366303">
+                <a href={phoneHref}>
                   <Phone className="w-5 h-5 mr-2" />
-                  07586 366303
+                  {settings.phone}
                 </a>
               </Button>
             </div>
@@ -150,7 +141,7 @@ const Home = () => {
               <h3 className="text-lg font-semibold mb-1">Kent Trading Standards Checked</h3>
               <p className="text-sm text-muted-foreground max-w-sm">
                 Vetted by Kent County Council Trading Standards and monitored throughout our membership.
-                Trader ID {TRADING_STANDARDS_TRADER_ID}.
+                Trader ID {settings.tradingStandardsTraderId}.
               </p>
             </div>
           </div>
@@ -158,6 +149,7 @@ const Home = () => {
       </section>
 
       {/* Key Services */}
+      {featuredServices.length > 0 && (
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
@@ -167,21 +159,14 @@ const Home = () => {
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <ServiceCard
-              icon={Droplets}
-              title="Internal Gutter Cleaning"
-              description="Up to 4 storeys without scaffolding. Complete with inspection camera, before/after photos, and full report."
-            />
-            <ServiceCard
-              icon={Wrench}
-              title="Gutter Repair & Replacement"
-              description="Expert repair and replacement services for all types of guttering systems, ensuring lasting protection."
-            />
-            <ServiceCard
-              icon={HomeIcon}
-              title="Fascia & Soffit Services"
-              description="Professional cleaning, repair, and replacement of fascias and soffits to protect your property."
-            />
+            {featuredServices.map((service) => (
+              <ServiceCard
+                key={service.title}
+                icon={serviceIcons[service.icon]}
+                title={service.title}
+                description={service.description}
+              />
+            ))}
           </div>
           <div className="text-center mt-12">
             <Button asChild size="lg" variant="outline">
@@ -190,6 +175,7 @@ const Home = () => {
           </div>
         </div>
       </section>
+      )}
 
       {/* Why Choose Us */}
       <section className="py-20 bg-secondary">
@@ -256,7 +242,7 @@ const Home = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {featuredReviews.map((review) => (
-                <ReviewCard key={review.name} review={review} />
+                <ReviewCard key={`${review.name}-${review.text.slice(0, 20)}`} review={review} />
               ))}
             </div>
             <div className="text-center mt-10">
@@ -269,6 +255,7 @@ const Home = () => {
       </section>
 
       {/* Recent Work */}
+      {recentWork.length > 0 && (
       <section className="py-20 bg-secondary">
         <div className="container mx-auto px-4">
           <div className="max-w-7xl mx-auto">
@@ -281,13 +268,13 @@ const Home = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {recentWork.map((item) => (
                 <Link
-                  key={item.id}
+                  key={item.slug}
                   to="/gallery"
                   className="group block overflow-hidden rounded-lg border bg-background shadow-sm transition-shadow hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <img
-                    src={item.front}
-                    alt={item.alt}
+                    src={item.cover}
+                    alt={coverAlt(item)}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-[1.02]"
@@ -307,16 +294,16 @@ const Home = () => {
           </div>
         </div>
       </section>
+      )}
 
       {/* Service Areas */}
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <MapPin className="w-12 h-12 text-primary mx-auto mb-6" />
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Serving Tunbridge Wells, Kent &amp; London</h2>
-            <p className="text-xl text-muted-foreground mb-8">
-              Based in Tunbridge Wells, we provide professional guttering services across Kent and London. Both domestic and commercial work undertaken.
-            </p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">{home.areasTitle}</h2>
+            <p className="text-xl text-muted-foreground mb-8">{home.areasText}</p>
+            <AreaList className="mb-8" />
             <Button asChild size="lg">
               <Link to="/contact">Check If We Cover Your Area</Link>
             </Button>
@@ -336,7 +323,7 @@ const Home = () => {
               <Link to="/contact">Request Free Estimate</Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="text-lg px-8 bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary">
-              <a href="https://www.checkatrade.com/trades/guttermatterltd" target="_blank" rel="noopener noreferrer">
+              <a href={settings.checkatrade.url} target="_blank" rel="noopener noreferrer">
                 View Checkatrade Profile
               </a>
             </Button>

@@ -1,20 +1,10 @@
 import ServiceCard from "@/components/ServiceCard";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import {
-  Droplets,
-  Sparkles,
-  Wrench,
-  RotateCw,
-  Home,
-  PaintBucket,
-  ShieldCheck,
-  Camera,
-  Wind,
-  Building,
-} from "lucide-react";
+import { serviceIcons } from "@/content/icons";
 import Seo from "../components/Seo.tsx";
 import ServicesSchema from "../components/ServicesSchema.tsx";
+import { phoneHref, services, settings } from "@/content";
 
 const Services = () => {
   return (
@@ -40,66 +30,14 @@ const Services = () => {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            <ServiceCard
-              icon={Droplets}
-              title="Internal Gutter Cleaning"
-              description="Professional internal gutter cleaning up to 4 storeys without scaffolding. Includes inspection camera footage, before/after photos, and comprehensive report for every job."
-            />
-            <ServiceCard
-              icon={Sparkles}
-              title="External Gutter Cleaning"
-              description="Thorough external gutter cleaning to remove all debris, moss, and dirt. Ensures optimal water flow and prevents overflow and water damage."
-            />
-            <ServiceCard
-              icon={PaintBucket}
-              title="Fascia & Soffit Cleaning"
-              description="Professional cleaning of fascias and soffits to maintain your property's appearance and protect against rot and damage."
-            />
-            <ServiceCard
-              icon={Wrench}
-              title="Gutter Repair"
-              description="Expert gutter repair services to fix leaks, damage, and misalignment. Fast, reliable repairs that extend the life of your guttering system."
-            />
-            <ServiceCard
-              icon={RotateCw}
-              title="Gutter Replacement"
-              description="Complete gutter replacement and installation services. We work with all gutter types and materials to suit your property and budget."
-            />
-            <ServiceCard
-              icon={Home}
-              title="Fascia Repair"
-              description="Professional fascia board repair to address damage from rot, weather, or pests. Protects your roofline and maintains structural integrity."
-            />
-            <ServiceCard
-              icon={PaintBucket}
-              title="Fascia Replacement"
-              description="Complete fascia board replacement and installation. Available in uPVC and timber to match your property's aesthetic."
-            />
-            <ServiceCard
-              icon={Wind}
-              title="Soffit Repair"
-              description="Expert soffit repair services to address damage and ensure proper ventilation. Prevents moisture build-up and extends roof lifespan."
-            />
-            <ServiceCard
-              icon={Building}
-              title="Soffit Replacement"
-              description="Full soffit replacement and installation services. Available in various materials and finishes to complement your property."
-            />
-            <ServiceCard
-              icon={ShieldCheck}
-              title="Gutter Guard Installation"
-              description="Professional installation of gutter guards to prevent debris build-up and reduce maintenance needs. Keeps gutters flowing freely year-round."
-            />
-            <ServiceCard
-              icon={Camera}
-              title="SkyJac Inspection System"
-              description="Advanced inspection camera system for thorough gutter surveys. Provides detailed visual reports of your guttering system's condition."
-            />
-            <ServiceCard
-              icon={Building}
-              title="Commercial Services"
-              description="Comprehensive guttering services for commercial properties. Minimal disruption with flexible scheduling to suit your business needs."
-            />
+            {services.map((service) => (
+              <ServiceCard
+                key={service.title}
+                icon={serviceIcons[service.icon]}
+                title={service.title}
+                description={service.description}
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -152,11 +90,11 @@ const Services = () => {
                 <Link to="/contact">Request Free Estimate</Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <a href="tel:+447586366303">Call Us Today</a>
+                <a href={phoneHref}>Call Us Today</a>
               </Button>
             </div>
             <p className="mt-6 text-muted-foreground">
-              <a href="tel:+447586366303" className="hover:underline">07586 366303</a>
+              <a href={phoneHref} className="hover:underline">{settings.phone}</a>
             </p>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import fs from "fs";
@@ -28,12 +28,51 @@ function urlsFromBuild(dir: string, base = ""): string[] {
   });
 }
 
+/** Every "/assets/..." string anywhere in a content file — image fields the CMS writes. */
+function assetPathsIn(value: unknown): string[] {
+  if (typeof value === "string") return value.startsWith("/assets/") ? [value] : [];
+  if (Array.isArray(value)) return value.flatMap(assetPathsIn);
+  if (value && typeof value === "object") return Object.values(value).flatMap(assetPathsIn);
+  return [];
+}
+
+/**
+ * Fails the build if content/ points at an image that isn't in public/ (e.g. a photo deleted
+ * from the CMS media library while a gallery project still uses it). The schema in
+ * src/content/schema.ts checks shape; this checks the files actually exist. In dev it only warns.
+ */
+function contentAssetsPlugin(): Plugin {
+  let isBuild = false;
+  return {
+    name: "content-assets-exist",
+    configResolved(config) {
+      isBuild = config.command === "build";
+    },
+    buildStart() {
+      const contentDir = path.resolve(__dirname, "content");
+      const jsonFiles = (dir: string): string[] =>
+        fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+          e.isDirectory() ? jsonFiles(path.join(dir, e.name)) : e.name.endsWith(".json") ? [path.join(dir, e.name)] : [],
+        );
+      const missing = jsonFiles(contentDir).flatMap((file) =>
+        assetPathsIn(JSON.parse(fs.readFileSync(file, "utf8")))
+          .filter((asset) => !fs.existsSync(path.resolve(__dirname, "public", `.${decodeURI(asset)}`)))
+          .map((asset) => `  - ${path.relative(__dirname, file)}: ${asset}`),
+      );
+      if (missing.length === 0) return;
+      const message = `[content] Missing image files:\n${missing.join("\n")}`;
+      if (isBuild) this.error(message);
+      else console.warn(message);
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  plugins: [react(), contentAssetsPlugin(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

@@ -1,0 +1,76 @@
+{
+  "services": [
+    {
+      "title": "Internal Gutter Cleaning",
+      "description": "Professional internal gutter cleaning up to 4 storeys without scaffolding. Includes inspection camera footage, before/after photos, and comprehensive report for every job.",
+      "icon": "droplets",
+      "featured": true
+    },
+    {
+      "title": "External Gutter Cleaning",
+      "description": "Thorough external gutter cleaning to remove all debris, moss, and dirt. Ensures optimal water flow and prevents overflow and water damage.",
+      "icon": "sparkles",
+      "featured": false
+    },
+    {
+      "title": "Fascia & Soffit Cleaning",
+      "description": "Professional cleaning of fascias and soffits to maintain your property's appearance and protect against rot and damage.",
+      "icon": "paint-bucket",
+      "featured": true
+    },
+    {
+      "title": "Gutter Repair",
+      "description": "Expert gutter repair services to fix leaks, damage, and misalignment. Fast, reliable repairs that extend the life of your guttering system.",
+      "icon": "wrench",
+      "featured": true
+    },
+    {
+      "title": "Gutter Replacement",
+      "description": "Complete gutter replacement and installation services. We work with all gutter types and materials to suit your property and budget.",
+      "icon": "rotate",
+      "featured": false
+    },
+    {
+      "title": "Fascia Repair",
+      "description": "Professional fascia board repair to address damage from rot, weather, or pests. Protects your roofline and maintains structural integrity.",
+      "icon": "home",
+      "featured": false
+    },
+    {
+      "title": "Fascia Replacement",
+      "description": "Complete fascia board replacement and installation. Available in uPVC and timber to match your property's aesthetic.",
+      "icon": "paint-bucket",
+      "featured": false
+    },
+    {
+      "title": "Soffit Repair",
+      "description": "Expert soffit repair services to address damage and ensure proper ventilation. Prevents moisture build-up and extends roof lifespan.",
+      "icon": "wind",
+      "featured": false
+    },
+    {
+      "title": "Soffit Replacement",
+      "description": "Full soffit replacement and installation services. Available in various materials and finishes to complement your property.",
+      "icon": "building",
+      "featured": false
+    },
+    {
+      "title": "Gutter Guard Installation",
+      "description": "Professional installation of gutter guards to prevent debris build-up and reduce maintenance needs. Keeps gutters flowing freely year-round.",
+      "icon": "shield-check",
+      "featured": false
+    },
+    {
+      "title": "SkyJac Inspection System",
+      "description": "Advanced inspection camera system for thorough gutter surveys. Provides detailed visual reports of your guttering system's condition.",
+      "icon": "camera",
+      "featured": false
+    },
+    {
+      "title": "Commercial Services",
+      "description": "Comprehensive guttering services for commercial properties. Minimal disruption with flexible scheduling to suit your business needs.",
+      "icon": "building",
+      "featured": false
+    }
+  ]
+}

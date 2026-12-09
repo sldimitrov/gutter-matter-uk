@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone } from "lucide-react";
 import Logo from "/assets/logo-header.png";
+import { phoneHref, settings } from "@/content";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -65,9 +66,9 @@ const Header = () => {
           </nav>
 
           <div className="hidden lg:flex items-center space-x-4">
-            <a href="tel:+447586366303" className="flex items-center whitespace-nowrap text-sm text-muted-foreground hover:text-primary transition-colors">
+            <a href={phoneHref} className="flex items-center whitespace-nowrap text-sm text-muted-foreground hover:text-primary transition-colors">
               <Phone className="w-4 h-4 mr-2" />
-              07586 366303
+              {settings.phone}
             </a>
             <Button asChild variant="default">
               <Link to="/contact">Free Estimate</Link>
@@ -108,11 +109,11 @@ const Header = () => {
               ))}
               <div className="pt-4 px-4 space-y-2">
                 <a
-                  href="tel:+447586366303"
+                  href={phoneHref}
                   className="flex items-center text-sm text-muted-foreground hover:text-primary transition-colors"
                 >
                   <Phone className="w-4 h-4 mr-2" />
-                  07586 366303
+                  {settings.phone}
                 </a>
                 <Button asChild variant="default" className="w-full">
                   <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)}>
