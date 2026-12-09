@@ -30,10 +30,15 @@ Before this change all content was hard-coded in TSX files, `src/lib/business.ts
    serving the last good deployment, so a bad save can never break the live site.
 4. **Uploads are converted to WebP, max 1600 px wide, quality 80** (Sveltia image transformations) and stored in
    `public/assets/uploads/`. Existing gallery photos are recompressed once to the same settings.
-5. **Hosting moves from Vercel to Cloudflare Pages.** Vercel's Hobby plan does not deploy commits authored by
-   anyone outside the owner's account, so the client's CMS commits would never go live. Cloudflare Pages has no
-   such limit on its free plan. Login goes through the `sveltia-cms-auth` Cloudflare Worker (GitHub OAuth).
-6. The LocalBusiness JSON-LD is **generated from content** and injected via `<Head>` in the shared layout, so it
+5. **Login goes through Sveltia CMS Additions** — this site's own Cloudflare Worker
+   (`sveltia-cms-additions-gutter`), separate from other clients'. Editors get a username and password from the
+   admin, so the client needs **no GitHub account**; the Worker's GitHub App makes the commits.
+6. **Hosting stays on Vercel for now.** Vercel's Hobby plan only deploys commits by the account owner, *except*
+   for public repositories ("Collaboration is free for public repositories"). This repo is public, and on
+   2026-12-09 a CMS commit authored by `admin@users.noreply.sveltia-cms-additions-gutter…` deployed to
+   production normally. **The repo must stay public** (or the project must move to Pro / Cloudflare Pages);
+   if CMS saves ever stop deploying, moving to Cloudflare Pages is the fallback.
+7. The LocalBusiness JSON-LD is **generated from content** and injected via `<Head>` in the shared layout, so it
    always matches what the client entered. Opening hours are free text, so they are **left out of the schema**;
    the Google Business Profile is the source of truth for hours.
 
@@ -44,7 +49,8 @@ Before this change all content was hard-coded in TSX files, `src/lib/business.ts
 | Hosted headless CMS (Sanity, Storyblok) | Another account and vendor; free tiers can change; content leaves the repo. |
 | Custom admin + DB/storage (Supabase, Vercel Postgres + Blob) | By far the most build and maintenance work: auth, roles, uploads, backups. |
 | Decap CMS | Viable, but Sveltia is a faster, mobile-friendlier, largely config-compatible successor. |
-| Stay on Vercel | Hobby plan blocks deploys from the client's commits; Pro costs money. |
+| Move to Cloudflare Pages now | Not needed while the repo is public (see 6). Kept as the fallback; it also means moving DNS (incl. the Proofpoint MX records). |
+| `sveltia-cms-auth` Worker | GitHub sign-in only, so the client would need a GitHub account. Additions adds username/password users. |
 | Free-form page editing (sections, layout) | The client could break the design — the maintenance burden we are removing. Only fixed fields are editable. |
 
 ## Consequences
@@ -52,6 +58,7 @@ Before this change all content was hard-coded in TSX files, `src/lib/business.ts
 - Each edit triggers a ~1–2 minute rebuild before it is live.
 - Uploads grow the git repo (already ~463 MB, mostly photos). Acceptable for Pages builds; revisit past ~1 GB
   (e.g. move images to R2).
-- The client needs a GitHub account with write access to the repo; he only ever uses it through `/admin`.
-- Until the Cloudflare migration, only the developer's own CMS commits deploy (Vercel); the client gets access after it.
+- The client signs in with a username and password created in the Additions admin; no GitHub account.
+- The repo being public is load-bearing for deploys on Vercel Hobby. Never commit secrets (`.env` is ignored;
+  the EmailJS key in it is public by design).
 - Free-text hours mean search engines get hours from the Google Business Profile, not the site.

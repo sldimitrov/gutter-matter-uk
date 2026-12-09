@@ -62,12 +62,21 @@ Notes:
 - Existing album photos live outside the media folder; they still work, but the CMS media library only lists
   new uploads.
 
-## Phase C — Cloudflare (developer setup + small code changes, ~2 h code)
+## Sign-in (done)
+
+- [x] Sveltia CMS Additions Worker `sveltia-cms-additions-gutter` (separate from other clients'), GitHub App
+      installed on this repo only; `auth_type: additions` + `base_url` in `config.yml`.
+- [x] Developer signed in at guttermatter.com/admin; a save committed to `main` (as the Worker's `admin` noreply
+      identity) and Vercel deployed it to production.
+
+## Phase C — Cloudflare (fallback only, ~2 h code)
+
+**Not needed while CMS commits keep deploying on Vercel** — they do because the repo is public (see ADR 0001 §6).
+Do this only if that changes (repo made private, Vercel policy change, or saves stop going live).
 
 Developer (infra):
 
 - [ ] Cloudflare Pages connected to the repo: build `npm run build`, output `dist`.
-- [ ] `sveltia-cms-auth` Worker + GitHub OAuth app; set `base_url` in `config.yml`.
 - [ ] DNS: copy **all** records from Vercel DNS first (Proofpoint MX `mx1–3-usg1.ppe-hosted.com`, SPF/DKIM/DMARC,
       verification TXT), then switch nameservers at GoDaddy. Test email to `info@guttermatter.com` afterwards.
 - [ ] www → apex redirect rule.
@@ -81,5 +90,8 @@ Code:
 
 ## Phase D — Handover (~2 h)
 
-- [ ] Stoyan's GitHub account added as collaborator (after Phase C, so his commits deploy).
+- [ ] In the admin (Users → Add User): add Stoyan as an **editor** with a username and temporary password
+      (no GitHub account needed). Send the password privately.
+- [ ] Before handing over: sign in as Stoyan, save one small change, confirm the commit deploys on Vercel.
+- [ ] Remove the "Outdoor / Test" project (`content/gallery/2026-12-outdoor-test.json`) and its test upload.
 - [ ] One-page guide (add a project, change hours, add an area) and a short walkthrough.

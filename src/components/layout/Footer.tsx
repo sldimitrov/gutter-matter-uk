@@ -110,6 +110,12 @@ const Footer = () => {
             <Link to="/privacy" className="text-background/60 hover:text-background underline transition-colors">
               Privacy Notice
             </Link>
+            <span className="mx-2 text-background/40" aria-hidden="true">·</span>
+            {/* A plain <a>, not <Link>: /admin is the CMS (public/admin/index.html), not a React route.
+                Sign-in protects it; nofollow + robots.txt keep it out of search results. */}
+            <a href="/admin" rel="nofollow" className="text-background/60 hover:text-background underline transition-colors">
+              Site admin
+            </a>
           </p>
         </div>
       </div>

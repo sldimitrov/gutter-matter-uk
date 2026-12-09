@@ -23,8 +23,11 @@ backend:
 app_title: Gutter Matter – Website Admin
 logo:
   src: /admin/logo.png
+# The header logo and the account menu link to the live site (display_url). Each editor screen also gets a
+# "View on Live Site" button from its preview_path below. Signing out lands on the homepage.
 site_url: https://guttermatter.com
 display_url: https://guttermatter.com
+logout_redirect_url: https://guttermatter.com
 
 # New uploads go here and are served from /assets/uploads/...
 media_folder: public/assets/uploads
@@ -65,6 +68,7 @@ collections:
       template: "{{year}}-{{month}}-{{title}}-{{location}}"
       editable: false
     summary: "{{title}} — {{location}}"
+    preview_path: /gallery # projects have no page of their own; open the gallery
     sortable_fields:
       fields: [date, title, location]
       default:
@@ -126,6 +130,7 @@ collections:
       - name: settings
         label: Contact details & links
         file: content/settings.json
+        preview_path: /contact
         fields:
           - name: phone
             label: Phone number
@@ -199,6 +204,7 @@ collections:
       - name: home
         label: Home page
         file: content/home.json
+        preview_path: /
         fields:
           - name: heroTitle
             label: Headline
@@ -227,6 +233,7 @@ collections:
       - name: about
         label: About page
         file: content/about.json
+        preview_path: /about
         fields:
           - name: heroSubtitle
             label: Text under the page title
@@ -246,6 +253,7 @@ collections:
       - name: services
         label: Services
         file: content/services.json
+        preview_path: /services
         fields:
           - name: services
             label: Services
@@ -281,6 +289,7 @@ collections:
       - name: areas
         label: Service areas
         file: content/areas.json
+        preview_path: /contact
         fields:
           - name: areas
             label: Areas we cover
@@ -303,6 +312,7 @@ collections:
       - name: reviews
         label: Google reviews
         file: content/reviews.json
+        preview_path: /reviews
         fields:
           - name: reviews
             label: Reviews
