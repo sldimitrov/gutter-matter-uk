@@ -9,8 +9,10 @@ backend:
   name: github
   repo: sldimitrov/gutter-matter-uk
   branch: main
-  # URL of the sveltia-cms-auth Cloudflare Worker (GitHub OAuth). Set this when the Worker is deployed.
-  # base_url: https://sveltia-cms-auth.<your-subdomain>.workers.dev
+  # Sign-in goes through this site's own Sveltia CMS Additions worker on Cloudflare (GitHub App).
+  # It is separate from other clients' workers on purpose. Docs: https://sveltiacms.app/docs/additions/setup
+  auth_type: additions
+  base_url: https://sveltia-cms-additions-gutter.slavidimitrov54.workers.dev
   commit_messages:
     create: "content: add {{collection}} “{{slug}}”"
     update: "content: update {{collection}} “{{slug}}”"
