@@ -1,0 +1,12 @@
+{
+  "title": "Outdoor",
+  "location": "Test",
+  "date": "2026-12-09",
+  "featured": false,
+  "cover": "/assets/uploads/example-picture.webp",
+  "coverAlt": "",
+  "description": "",
+  "photos": [
+    "/assets/uploads/example-picture.webp"
+  ]
+}
