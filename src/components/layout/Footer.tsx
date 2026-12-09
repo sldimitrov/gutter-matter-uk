@@ -2,13 +2,7 @@ import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Clock, Facebook } from "lucide-react";
 import { GoogleIcon } from "@/components/GoogleRating";
 import { TradingStandardsBadge } from "@/components/TradingStandards";
-import {
-  COMPANY_LEGAL_NAME,
-  COMPANY_NUMBER,
-  COMPANY_REGISTERED_IN,
-  COMPANY_REGISTERED_OFFICE,
-  GOOGLE_PROFILE_URL,
-} from "@/lib/business";
+import { emailHref, phoneHref, settings } from "@/content";
 
 const Footer = () => {
   return (
@@ -22,10 +16,10 @@ const Footer = () => {
               Based in Tunbridge Wells, providing professional guttering services across Kent and London. Fully insured up to £5,000,000.
             </p>
             <div className="flex space-x-4">
-              <a href="https://www.facebook.com/guttermatter" target="_blank" rel="noopener noreferrer" aria-label="Gutter Matter on Facebook" className="text-background/80 hover:text-background transition-colors">
+              <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Gutter Matter on Facebook" className="text-background/80 hover:text-background transition-colors">
                 <Facebook className="w-5 h-5" />
               </a>
-              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" aria-label="Gutter Matter reviews on Google" className="opacity-80 hover:opacity-100 transition-opacity">
+              <a href={settings.google.profileUrl} target="_blank" rel="noopener noreferrer" aria-label="Gutter Matter reviews on Google" className="opacity-80 hover:opacity-100 transition-opacity">
                 <GoogleIcon className="w-5 h-5" />
               </a>
               {/* To add Instagram/LinkedIn: import the icon from lucide-react and copy the
@@ -84,23 +78,23 @@ const Footer = () => {
             <ul className="space-y-3 text-sm">
               <li className="flex items-start">
                 <MapPin className="w-5 h-5 mr-2 flex-shrink-0 text-background/80" />
-                <span className="text-background/80">Tunbridge Wells, Kent</span>
+                <span className="text-background/80">{settings.location}</span>
               </li>
               <li className="flex items-start">
                 <Phone className="w-5 h-5 mr-2 flex-shrink-0 text-background/80" />
-                <a href="tel:+447586366303" className="text-background/80 hover:text-background transition-colors">
-                  07586 366303
+                <a href={phoneHref} className="text-background/80 hover:text-background transition-colors">
+                  {settings.phone}
                 </a>
               </li>
               <li className="flex items-start">
                 <Mail className="w-5 h-5 mr-2 flex-shrink-0 text-background/80" />
-                <a href="mailto:info@guttermatter.com" className="text-background/80 hover:text-background transition-colors">
-                  info@guttermatter.com
+                <a href={emailHref} className="text-background/80 hover:text-background transition-colors">
+                  {settings.email}
                 </a>
               </li>
               <li className="flex items-start">
                 <Clock className="w-5 h-5 mr-2 flex-shrink-0 text-background/80" />
-                <span className="text-background/80">Open 24/7</span>
+                <span className="text-background/80">{settings.hoursShort}</span>
               </li>
             </ul>
           </div>
@@ -109,8 +103,8 @@ const Footer = () => {
         <div className="border-t border-background/20 mt-8 pt-8 text-center text-sm text-background/80">
           <p>&copy; {new Date().getFullYear()} Gutter Matter Ltd. All rights reserved. VAT-free. Fully Insured to £5,000,000.</p>
           <p className="mt-2 text-xs text-background/60">
-            {COMPANY_LEGAL_NAME} is a private limited company registered in {COMPANY_REGISTERED_IN}, company
-            number {COMPANY_NUMBER}. Registered office: {COMPANY_REGISTERED_OFFICE}.
+            {settings.company.legalName} is a private limited company registered in {settings.company.registeredIn}, company
+            number {settings.company.number}. Registered office: {settings.company.registeredOffice}.
           </p>
           <p className="mt-2 text-xs">
             <Link to="/privacy" className="text-background/60 hover:text-background underline transition-colors">

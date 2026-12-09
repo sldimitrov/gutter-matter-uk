@@ -1,6 +1,6 @@
 import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { GOOGLE_PROFILE_URL, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "@/lib/business";
+import { settings } from "@/content";
 
 export const GoogleIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 48 48" aria-hidden="true" className={className}>
@@ -20,10 +20,10 @@ interface GoogleRatingProps {
 /** Compact "5.0 ★★★★★ 50 Google reviews" badge linking to the Google Business Profile. */
 const GoogleRating = ({ variant = "default", className }: GoogleRatingProps) => (
   <a
-    href={GOOGLE_PROFILE_URL}
+    href={settings.google.profileUrl}
     target="_blank"
     rel="noopener noreferrer"
-    aria-label={`Rated ${GOOGLE_RATING} out of 5 from ${GOOGLE_REVIEW_COUNT} Google reviews — open our Google profile`}
+    aria-label={`Rated ${settings.google.rating} out of 5 from ${settings.google.reviewCount} Google reviews — open our Google profile`}
     className={cn(
       "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium shadow-sm transition-colors",
       variant === "light"
@@ -33,14 +33,14 @@ const GoogleRating = ({ variant = "default", className }: GoogleRatingProps) => 
     )}
   >
     <GoogleIcon className="w-5 h-5" />
-    <span className="font-bold">{GOOGLE_RATING}</span>
+    <span className="font-bold">{settings.google.rating}</span>
     <span className="flex" aria-hidden="true">
       {[1, 2, 3, 4, 5].map((i) => (
         <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
       ))}
     </span>
     <span className={variant === "light" ? "text-gray-600" : "text-muted-foreground"}>
-      {GOOGLE_REVIEW_COUNT} Google reviews
+      {settings.google.reviewCount} Google reviews
     </span>
   </a>
 );

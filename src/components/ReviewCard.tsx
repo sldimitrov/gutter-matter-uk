@@ -1,9 +1,9 @@
 import { Star, Quote } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { GoogleIcon } from "@/components/GoogleRating";
-import type { GoogleReview } from "@/data/googleReviews";
+import type { Review } from "@/content/schema";
 
-const ReviewCard = ({ review }: { review: GoogleReview }) => (
+const ReviewCard = ({ review }: { review: Review }) => (
   <Card className="hover:shadow-lg transition-shadow duration-300 flex flex-col">
     <CardContent className="p-6 flex flex-col flex-1">
       <div className="flex items-center justify-between mb-4">

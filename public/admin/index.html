@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Gutter Matter – Website Admin</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#2F4EF6" />
+    <!-- Absolute, because the page is also served at /admin (no slash), where a relative
+         "config.yml" would resolve to /config.yml. -->
+    <link href="/admin/config.yml" type="application/yaml" rel="cms-config-url" />
+  </head>
+  <body>
+    <!--
+      Sveltia CMS — edits the JSON in content/ and commits it to GitHub; the site rebuilds.
+      Configuration: ./config.yml. Decision record: docs/adr/0001-git-based-cms-sveltia.md
+      The unversioned URL is what the Sveltia docs recommend (pinning is discouraged).
+    -->
+    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  </body>
+</html>

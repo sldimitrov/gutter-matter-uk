@@ -1,0 +1,318 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Sveltia CMS config for the Gutter Matter site admin (/admin).
+# Every field here must match src/content/schema.ts — that zod schema is what the build checks.
+# Keep maxlength/pattern values in step with it: the CMS shows them as live counters, zod enforces them.
+# This file is public (served at /admin/config.yml) — never put secrets in it.
+
+backend:
+  name: github
+  repo: sldimitrov/gutter-matter-uk
+  branch: main
+  # URL of the sveltia-cms-auth Cloudflare Worker (GitHub OAuth). Set this when the Worker is deployed.
+  # base_url: https://sveltia-cms-auth.<your-subdomain>.workers.dev
+  commit_messages:
+    create: "content: add {{collection}} “{{slug}}”"
+    update: "content: update {{collection}} “{{slug}}”"
+    delete: "content: delete {{collection}} “{{slug}}”"
+    uploadMedia: "content: upload “{{path}}”"
+    deleteMedia: "content: delete “{{path}}”"
+
+app_title: Gutter Matter – Website Admin
+logo:
+  src: /admin/logo.png
+site_url: https://guttermatter.com
+display_url: https://guttermatter.com
+
+# New uploads go here and are served from /assets/uploads/...
+media_folder: public/assets/uploads
+public_folder: /assets/uploads
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 26214400 # 25 MB — phone photos are big before conversion
+      transformations:
+        # Phone photos (JPEG/HEIC/PNG...) are converted in the browser before upload:
+        # WebP, at most 1600px on the long side, quality 80 — typically 200–400 KB.
+        raster_image:
+          format: webp
+          quality: 80
+          width: 1600
+          height: 1600
+
+output:
+  # Always write every key, so the files keep the same shape the site expects.
+  omit_empty_optional_fields: false
+  json:
+    indent_style: space
+    indent_size: 2
+
+collections:
+  # ---------------------------------------------------------------- Gallery
+  - name: gallery
+    label: Gallery projects
+    label_singular: Project
+    description: Completed jobs shown on the Gallery page, newest first.
+    folder: content/gallery
+    extension: json
+    format: json
+    create: true
+    identifier_field: title
+    slug:
+      template: "{{year}}-{{month}}-{{title}}-{{location}}"
+      editable: false
+    summary: "{{title}} — {{location}}"
+    sortable_fields:
+      fields: [date, title, location]
+      default:
+        field: date
+        direction: descending
+    editor:
+      preview: false
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        maxlength: 60
+        hint: "What was done, e.g. “Gutter Cleaning” or “Fascia Replacement”."
+      - name: location
+        label: Location
+        widget: string
+        maxlength: 40
+        hint: "Town or area, e.g. “Tunbridge Wells”."
+      - name: date
+        label: Date completed
+        widget: datetime
+        type: date
+        default: "{{now}}"
+        hint: Projects are shown newest first.
+      - name: featured
+        label: Show on home page
+        widget: boolean
+        default: false
+        hint: The 3 newest projects with this switched on appear on the home page under “Recent Work”.
+      - name: cover
+        label: Cover photo
+        widget: image
+        hint: The photo shown on the gallery card. A before/after photo works best.
+      - name: coverAlt
+        label: Cover photo description
+        widget: string
+        required: false
+        maxlength: 200
+        hint: "Optional. Describe what the photo shows, for Google and blind visitors, e.g. “Moss cleared from a roof valley gutter”."
+      - name: description
+        label: Short description
+        widget: text
+        required: false
+        maxlength: 300
+        hint: Optional. Shown above the photos when someone opens the project.
+      - name: photos
+        label: Photos
+        widget: image
+        multiple: true
+        min: 1
+        hint: You can select several photos at once. Drag to change the order.
+
+  # ---------------------------------------------------------------- Website content
+  - name: site
+    label: Website content
+    editor:
+      preview: false
+    files:
+      - name: settings
+        label: Contact details & links
+        file: content/settings.json
+        fields:
+          - name: phone
+            label: Phone number
+            widget: string
+            pattern: ['^\+?[0-9 ()-]{10,20}$', "Enter a phone number, e.g. 07586 366303"]
+            hint: Shown everywhere on the site and used by the “Call” buttons.
+          - name: email
+            label: Email address
+            widget: string
+            type: email
+          - name: location
+            label: Location
+            widget: string
+            maxlength: 60
+            hint: "e.g. “Tunbridge Wells, Kent”."
+          - name: hours
+            label: Opening hours
+            widget: string
+            maxlength: 80
+            hint: "e.g. “Open 24 hours, 7 days a week” or “Mon–Sat 8am–6pm”."
+          - name: hoursShort
+            label: Opening hours (short, for the footer)
+            widget: string
+            maxlength: 30
+            hint: "e.g. “Open 24/7” or “Mon–Sat 8–6”."
+          - name: hoursNote
+            label: Opening hours note
+            widget: string
+            required: false
+            maxlength: 120
+            hint: Optional extra line on the Contact page.
+          - name: tradingStandardsTraderId
+            label: Trading Standards Trader ID
+            widget: string
+            maxlength: 20
+          - name: google
+            label: Google
+            widget: object
+            collapsed: true
+            fields:
+              - { name: profileUrl, label: Google profile link, widget: string, type: url }
+              - { name: reviewUrl, label: “Leave a review” link, widget: string, type: url }
+              - name: rating
+                label: Rating (out of 5)
+                widget: string
+                pattern: ['^[0-5](\.\d)?$', "A rating out of 5, e.g. 5.0"]
+              - { name: reviewCount, label: Number of reviews, widget: number, value_type: int, min: 0 }
+          - name: checkatrade
+            label: Checkatrade
+            widget: object
+            collapsed: true
+            fields:
+              - { name: url, label: Checkatrade profile link, widget: string, type: url }
+              - name: rating
+                label: Rating (out of 10)
+                widget: string
+                pattern: ['^(10|\d)(\.\d)?$', "A rating out of 10, e.g. 9.7"]
+              - { name: reviewCount, label: Number of reviews, widget: number, value_type: int, min: 0 }
+          - { name: facebookUrl, label: Facebook page link, widget: string, type: url }
+          - name: company
+            label: Company details (legal)
+            widget: object
+            collapsed: true
+            hint: These must match Companies House exactly. Only change them if the company details change.
+            fields:
+              - { name: legalName, label: Registered company name, widget: string, maxlength: 100 }
+              - { name: number, label: Company number, widget: string, maxlength: 20 }
+              - { name: registeredOffice, label: Registered office address, widget: string, maxlength: 200 }
+              - { name: registeredIn, label: Registered in, widget: string, maxlength: 60 }
+
+      - name: home
+        label: Home page
+        file: content/home.json
+        fields:
+          - name: heroTitle
+            label: Headline
+            widget: string
+            maxlength: 60
+            hint: The big heading at the top of the home page.
+          - name: heroTitleHighlight
+            label: Headline — highlighted words
+            widget: string
+            maxlength: 30
+            hint: Shown in blue straight after the headline, e.g. “Tunbridge Wells”.
+          - name: heroSubtitle
+            label: Text under the headline
+            widget: text
+            maxlength: 160
+          - name: areasTitle
+            label: Service areas — heading
+            widget: string
+            maxlength: 70
+          - name: areasText
+            label: Service areas — text
+            widget: text
+            maxlength: 300
+            hint: The list of areas under this text comes from “Service areas”.
+
+      - name: about
+        label: About page
+        file: content/about.json
+        fields:
+          - name: heroSubtitle
+            label: Text under the page title
+            widget: text
+            maxlength: 160
+          - name: story
+            label: Our Story
+            label_singular: paragraph
+            widget: list
+            min: 1
+            field:
+              name: paragraph
+              label: Paragraph
+              widget: text
+              maxlength: 600
+
+      - name: services
+        label: Services
+        file: content/services.json
+        fields:
+          - name: services
+            label: Services
+            label_singular: service
+            widget: list
+            min: 1
+            summary: "{{title}}"
+            hint: Drag to change the order on the Services page.
+            fields:
+              - { name: title, label: Name, widget: string, maxlength: 40 }
+              - { name: description, label: Description, widget: text, maxlength: 200 }
+              - name: icon
+                label: Icon
+                widget: select
+                default: droplets
+                options:
+                  - { label: Water drops, value: droplets }
+                  - { label: Sparkles, value: sparkles }
+                  - { label: Paint bucket, value: paint-bucket }
+                  - { label: Spanner, value: wrench }
+                  - { label: Circular arrow, value: rotate }
+                  - { label: House, value: home }
+                  - { label: Wind, value: wind }
+                  - { label: Building, value: building }
+                  - { label: Shield, value: shield-check }
+                  - { label: Camera, value: camera }
+              - name: featured
+                label: Show on home page
+                widget: boolean
+                default: false
+                hint: Shown under “Our Professional Services” on the home page. Three works best.
+
+      - name: areas
+        label: Service areas
+        file: content/areas.json
+        fields:
+          - name: areas
+            label: Areas we cover
+            label_singular: area
+            widget: list
+            min: 1
+            summary: "{{name}}"
+            hint: Shown on the Home, Contact and Company Info pages, and told to Google. Drag to change the order.
+            fields:
+              - { name: name, label: Town or area, widget: string, maxlength: 40 }
+              - name: kind
+                label: Type
+                widget: select
+                default: town
+                options:
+                  - { label: Town or village, value: town }
+                  - { label: City, value: city }
+                  - { label: County or region, value: county }
+
+      - name: reviews
+        label: Google reviews
+        file: content/reviews.json
+        fields:
+          - name: reviews
+            label: Reviews
+            label_singular: review
+            widget: list
+            summary: "{{name}}"
+            hint: The first 3 are shown on the home page. Only add real reviews from our Google profile.
+            fields:
+              - { name: name, label: Customer name, widget: string, maxlength: 60, hint: Exactly as shown on Google. }
+              - { name: rating, label: Stars, widget: number, value_type: int, min: 1, max: 5, default: 5 }
+              - name: text
+                label: Review
+                widget: text
+                maxlength: 1000
+                hint: Copy the review word for word from Google — don’t edit it.

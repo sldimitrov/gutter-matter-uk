@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Seo from "../components/Seo.tsx";
-import { TRADING_STANDARDS_TRADER_ID } from "@/lib/business";
+import { areas, emailHref, phoneHref, settings } from "@/content";
 
 const CompanyInfo = () => {
   return (
@@ -102,7 +102,7 @@ const CompanyInfo = () => {
                   <CheckCircle2 className="w-5 h-5 text-success mr-3 flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold">Kent Trading Standards Checked</p>
-                    <p className="text-muted-foreground">Approved member, Trader ID {TRADING_STANDARDS_TRADER_ID}</p>
+                    <p className="text-muted-foreground">Approved member, Trader ID {settings.tradingStandardsTraderId}</p>
                   </div>
                 </div>
                 <div className="flex items-start">
@@ -128,14 +128,12 @@ const CompanyInfo = () => {
                   Based in Tunbridge Wells, we proudly serve the following areas:
                 </p>
                 <ul className="space-y-2 text-muted-foreground">
-                  <li className="flex items-start">
-                    <CheckCircle2 className="w-5 h-5 text-success mr-2 flex-shrink-0 mt-0.5" />
-                    <span>Kent</span>
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle2 className="w-5 h-5 text-success mr-2 flex-shrink-0 mt-0.5" />
-                    <span>London</span>
-                  </li>
+                  {areas.map((area) => (
+                    <li key={area.name} className="flex items-start">
+                      <CheckCircle2 className="w-5 h-5 text-success mr-2 flex-shrink-0 mt-0.5" />
+                      <span>{area.name}</span>
+                    </li>
+                  ))}
                   <li className="flex items-start">
                     <CheckCircle2 className="w-5 h-5 text-success mr-2 flex-shrink-0 mt-0.5" />
                     <span>Contact us to check if we cover your area</span>
@@ -157,7 +155,7 @@ const CompanyInfo = () => {
                   <Clock className="w-5 h-5 text-primary mr-3 flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold">Opening Hours</p>
-                    <p className="text-muted-foreground">Open 24 hours, 7 days a week</p>
+                    <p className="text-muted-foreground">{settings.hours}</p>
                   </div>
                 </div>
                 <div className="flex items-start">
@@ -190,8 +188,8 @@ const CompanyInfo = () => {
                 <CardContent className="pt-6 text-center">
                   <Phone className="w-8 h-8 text-primary mx-auto mb-3" />
                   <p className="font-semibold mb-2">Call Us</p>
-                  <a href="tel:+447586366303" className="text-primary hover:underline">
-                    07586 366303
+                  <a href={phoneHref} className="text-primary hover:underline">
+                    {settings.phone}
                   </a>
                 </CardContent>
               </Card>
@@ -199,8 +197,8 @@ const CompanyInfo = () => {
                 <CardContent className="pt-6 text-center">
                   <Mail className="w-8 h-8 text-primary mx-auto mb-3" />
                   <p className="font-semibold mb-2">Email Us</p>
-                  <a href="mailto:info@guttermatter.com" className="text-primary hover:underline break-all">
-                    info@guttermatter.com
+                  <a href={emailHref} className="text-primary hover:underline break-all">
+                    {settings.email}
                   </a>
                 </CardContent>
               </Card>
@@ -208,7 +206,7 @@ const CompanyInfo = () => {
                 <CardContent className="pt-6 text-center">
                   <MapPin className="w-8 h-8 text-primary mx-auto mb-3" />
                   <p className="font-semibold mb-2">Location</p>
-                  <p className="text-muted-foreground">Tunbridge Wells, Kent</p>
+                  <p className="text-muted-foreground">{settings.location}</p>
                 </CardContent>
               </Card>
             </div>

@@ -1,10 +1,5 @@
 import Seo from "../components/Seo.tsx";
-import {
-  COMPANY_LEGAL_NAME,
-  COMPANY_NUMBER,
-  COMPANY_REGISTERED_OFFICE,
-  CONTACT_EMAIL,
-} from "@/lib/business";
+import { phoneHref, settings } from "@/content";
 
 // Keep this in step with what the site actually does. If a tracker, cookie, embed or new
 // form field is added, this page must be updated in the same change.
@@ -37,18 +32,18 @@ const Privacy = () => {
         <div className="max-w-3xl mx-auto">
           <Section title="Who we are">
             <p>
-              This website is run by {COMPANY_LEGAL_NAME} (trading as Gutter Matter), a company registered in
-              England and Wales, company number {COMPANY_NUMBER}, registered office {COMPANY_REGISTERED_OFFICE}.
+              This website is run by {settings.company.legalName} (trading as Gutter Matter), a company registered in
+              England and Wales, company number {settings.company.number}, registered office {settings.company.registeredOffice}.
               We are the controller of the personal information described below.
             </p>
             <p>
               If you have any questions about this notice or your information, email us at{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">
-                {CONTACT_EMAIL}
+              <a href={`mailto:${settings.email}`} className="text-primary hover:underline">
+                {settings.email}
               </a>{" "}
               or call{" "}
-              <a href="tel:+447586366303" className="text-primary hover:underline">
-                07586 366303
+              <a href={phoneHref} className="text-primary hover:underline">
+                {settings.phone}
               </a>
               .
             </p>

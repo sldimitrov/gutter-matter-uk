@@ -1,15 +1,14 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import galleryGroups from "@/gallery/galleryImages";
-import galleryItems from "@/gallery/galleryItems";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { coverAlt, galleryProjects } from "@/content";
 import Seo from "../components/Seo.tsx";
 
 const Gallery = () => {
-  const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
 
-  const activeItem = galleryItems.find((item) => item.group === selectedGroup);
-  const activeImages = selectedGroup ? galleryGroups[selectedGroup] : [];
+  const activeItem = galleryProjects.find((item) => item.slug === selectedSlug);
+  const activeImages = activeItem?.photos ?? [];
 
   return (
       <div className="min-h-screen pt-20">
@@ -29,20 +28,20 @@ const Gallery = () => {
           </div>
         </section>
 
-        {/* Gallery Grid */}
+        {/* Gallery Grid — projects come from content/gallery/, newest first */}
         <section className="py-20">
           <div className="container mx-auto px-4">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-9xl mx-auto">
-              {galleryItems.map((item) => (
+              {galleryProjects.map((item) => (
                   <Card
-                      key={item.id}
+                      key={item.slug}
                       className="overflow-hidden cursor-pointer hover:shadow-xl transition-shadow duration-300"
-                      onClick={() => setSelectedGroup(item.group)}
+                      onClick={() => setSelectedSlug(item.slug)}
                   >
                     <div className="relative">
                       <img
-                          src={item.front}
-                          alt={item.alt}
+                          src={item.cover}
+                          alt={coverAlt(item)}
                           loading="lazy"
                           decoding="async"
                           className="w-full h-64 object-cover"
@@ -60,16 +59,19 @@ const Gallery = () => {
         </section>
 
         {/* Lightbox Dialog */}
-        <Dialog open={selectedGroup !== null} onOpenChange={() => setSelectedGroup(null)}>
+        <Dialog open={activeItem !== undefined} onOpenChange={() => setSelectedSlug(null)}>
           <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
-            {selectedGroup && (
+            {activeItem && (
                 <div className="space-y-4">
                   <DialogTitle className="text-2xl font-bold">
-                    {activeItem?.title}
+                    {activeItem.title}
                   </DialogTitle>
+                  {activeItem.description && (
+                    <DialogDescription className="text-base">{activeItem.description}</DialogDescription>
+                  )}
                   <div className="grid md:grid-cols-2 gap-4">
                     {/*
-                      Derived rather than hand-written: these 100+ images only enter the DOM
+                      Derived rather than hand-written: these images only enter the DOM
                       after a click, so they are invisible to crawlers and the value here is
                       accessibility. Position ("photo 3 of 58") is what a screen-reader user
                       actually needs while moving through the lightbox.
@@ -78,7 +80,7 @@ const Gallery = () => {
                         <img
                             key={src}
                             src={src}
-                            alt={`${activeItem?.title} in ${activeItem?.location} — photo ${idx + 1} of ${activeImages.length}`}
+                            alt={`${activeItem.title} in ${activeItem.location} — photo ${idx + 1} of ${activeImages.length}`}
                             loading="lazy"
                             decoding="async"
                             className="w-full rounded-lg"

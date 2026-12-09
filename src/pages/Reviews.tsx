@@ -4,22 +4,14 @@ import { Link } from "react-router-dom";
 import Seo from "../components/Seo.tsx";
 import GoogleRating, { GoogleIcon } from "@/components/GoogleRating";
 import ReviewCard from "@/components/ReviewCard";
-import googleReviews from "@/data/googleReviews";
-import {
-  CHECKATRADE_RATING,
-  CHECKATRADE_REVIEW_COUNT,
-  CHECKATRADE_URL,
-  GOOGLE_PROFILE_URL,
-  GOOGLE_REVIEW_COUNT,
-  GOOGLE_REVIEW_URL,
-} from "@/lib/business";
+import { reviews, settings } from "@/content";
 
 const Reviews = () => {
   return (
     <div className="min-h-screen pt-20">
       <Seo
         title="Customer Reviews | Checkatrade-Approved Gutter Cleaners"
-        description="Read real customer reviews for Gutter Matter Ltd. Rated 5.0 on Google and Checkatrade approved since November 2022 in Tunbridge Wells."
+        description={`Read real customer reviews for Gutter Matter Ltd. Rated ${settings.google.rating} on Google and Checkatrade approved since November 2022 in Tunbridge Wells.`}
       />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-primary/10 via-background to-background py-20">
@@ -32,14 +24,14 @@ const Reviews = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <GoogleRating />
               <a
-                href={CHECKATRADE_URL}
+                href={settings.checkatrade.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium bg-background border shadow-sm hover:border-primary transition-colors"
               >
                 <Star className="w-4 h-4 fill-primary text-primary" />
-                <span className="font-bold">{CHECKATRADE_RATING}/10</span>
-                <span className="text-muted-foreground">{CHECKATRADE_REVIEW_COUNT} Checkatrade reviews</span>
+                <span className="font-bold">{settings.checkatrade.rating}/10</span>
+                <span className="text-muted-foreground">{settings.checkatrade.reviewCount} Checkatrade reviews</span>
               </a>
             </div>
           </div>
@@ -55,19 +47,19 @@ const Reviews = () => {
               <p className="text-muted-foreground">Recent reviews from our customers in 2026</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {googleReviews.map((review) => (
-                <ReviewCard key={review.name} review={review} />
+              {reviews.map((review) => (
+                <ReviewCard key={`${review.name}-${review.text.slice(0, 20)}`} review={review} />
               ))}
             </div>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12">
               <Button asChild size="lg">
-                <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer">
+                <a href={settings.google.profileUrl} target="_blank" rel="noopener noreferrer">
                   <GoogleIcon className="w-5 h-5 mr-2" />
-                  Read all {GOOGLE_REVIEW_COUNT} reviews on Google
+                  Read all {settings.google.reviewCount} reviews on Google
                 </a>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer">
+                <a href={settings.google.reviewUrl} target="_blank" rel="noopener noreferrer">
                   Leave us a Google review
                 </a>
               </Button>
@@ -87,13 +79,13 @@ const Reviews = () => {
             <div className="bg-background p-8 rounded-lg inline-block">
               <div className="flex items-center justify-center gap-2 mb-4">
                 <Star className="w-12 h-12 fill-primary text-primary" />
-                <span className="text-4xl font-bold">{CHECKATRADE_RATING}</span>
+                <span className="text-4xl font-bold">{settings.checkatrade.rating}</span>
               </div>
               <p className="text-muted-foreground mb-4">
-                Based on {CHECKATRADE_REVIEW_COUNT} verified Checkatrade reviews
+                Based on {settings.checkatrade.reviewCount} verified Checkatrade reviews
               </p>
               <a
-                href={CHECKATRADE_URL}
+                href={settings.checkatrade.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary hover:underline font-semibold inline-block"

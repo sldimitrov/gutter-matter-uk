@@ -20,7 +20,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Phone, Mail, MapPin, Clock, CheckCircle2 } from "lucide-react";
 import Seo from "../components/Seo.tsx";
 import GoogleRating from "@/components/GoogleRating";
-import { CHECKATRADE_URL, GOOGLE_PROFILE_URL } from "@/lib/business";
+import AreaList from "@/components/AreaList";
+import { emailHref, phoneHref, settings } from "@/content";
 
 // Vite inlines VITE_-prefixed vars into the bundle at build time, so these are public.
 // That is expected for EmailJS — the account is protected by the allowed-domains list in
@@ -74,7 +75,7 @@ const Contact = () => {
       toast({
         variant: "destructive",
         title: "Error",
-        description: "The contact form is unavailable right now. Please call us on 07586 366303.",
+        description: `The contact form is unavailable right now. Please call us on ${settings.phone}.`,
       });
       return;
     }
@@ -118,7 +119,7 @@ const Contact = () => {
     <div className="min-h-screen pt-20">
       <Seo
         title="Contact Gutter Matter | Free Gutter Cleaning Estimates"
-        description="Get a free, no-obligation gutter cleaning estimate in Tunbridge Wells. Call 07586 366303 or send us a message. 24-hour emergency callout available."
+        description={`Get a free, no-obligation gutter cleaning estimate in Tunbridge Wells. Call ${settings.phone} or send us a message. 24-hour emergency callout available.`}
       />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-primary/10 via-background to-background py-20">
@@ -253,8 +254,8 @@ const Contact = () => {
                     <Phone className="w-6 h-6 text-primary mr-4 flex-shrink-0 mt-1" />
                     <div>
                       <h3 className="font-semibold mb-1">Phone</h3>
-                      <a href="tel:+447586366303" className="text-primary hover:underline">
-                        07586 366303
+                      <a href={phoneHref} className="text-primary hover:underline">
+                        {settings.phone}
                       </a>
                       <p className="text-sm text-muted-foreground mt-1">24-hour emergency callout available</p>
                     </div>
@@ -263,8 +264,8 @@ const Contact = () => {
                     <Mail className="w-6 h-6 text-primary mr-4 flex-shrink-0 mt-1" />
                     <div>
                       <h3 className="font-semibold mb-1">Email</h3>
-                      <a href="mailto:info@guttermatter.com" className="text-primary hover:underline break-all">
-                        info@guttermatter.com
+                      <a href={emailHref} className="text-primary hover:underline break-all">
+                        {settings.email}
                       </a>
                     </div>
                   </div>
@@ -272,7 +273,7 @@ const Contact = () => {
                     <MapPin className="w-6 h-6 text-primary mr-4 flex-shrink-0 mt-1" />
                     <div>
                       <h3 className="font-semibold mb-1">Location</h3>
-                      <p className="text-muted-foreground">Tunbridge Wells, Kent</p>
+                      <p className="text-muted-foreground">{settings.location}</p>
                       <p className="text-sm text-muted-foreground mt-1">Serving Kent and London</p>
                     </div>
                   </div>
@@ -280,8 +281,10 @@ const Contact = () => {
                     <Clock className="w-6 h-6 text-primary mr-4 flex-shrink-0 mt-1" />
                     <div>
                       <h3 className="font-semibold mb-1">Working Hours</h3>
-                      <p className="text-muted-foreground">Open 24 hours, 7 days a week</p>
-                      <p className="text-sm text-muted-foreground mt-1">Emergency callouts welcome at any time</p>
+                      <p className="text-muted-foreground">{settings.hours}</p>
+                      {settings.hoursNote && (
+                        <p className="text-sm text-muted-foreground mt-1">{settings.hoursNote}</p>
+                      )}
                     </div>
                   </div>
                 </CardContent>
@@ -321,7 +324,7 @@ const Contact = () => {
                   See what our customers say on Google and Checkatrade
                 </p>
                 <a
-                  href={GOOGLE_PROFILE_URL}
+                  href={settings.google.profileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary hover:underline font-semibold block mb-2"
@@ -329,7 +332,7 @@ const Contact = () => {
                   Visit Our Google Profile →
                 </a>
                 <a
-                  href={CHECKATRADE_URL}
+                  href={settings.checkatrade.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary hover:underline font-semibold"
@@ -342,18 +345,14 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Map Section Placeholder */}
+      {/* Service Area */}
       <section className="py-20 bg-secondary">
         <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold mb-8 text-center">Our Service Area</h2>
-            <div className="bg-muted rounded-lg h-96 flex items-center justify-center">
-              <div className="text-center">
-                <MapPin className="w-16 h-16 text-primary mx-auto mb-4" />
-                <p className="text-lg font-semibold mb-2">Serving Tunbridge Wells, Kent &amp; London</p>
-                <p className="text-muted-foreground">Contact us to check if we cover your area</p>
-              </div>
-            </div>
+          <div className="max-w-4xl mx-auto text-center">
+            <MapPin className="w-16 h-16 text-primary mx-auto mb-4" />
+            <h2 className="text-3xl font-bold mb-8">Our Service Area</h2>
+            <AreaList className="mb-8" />
+            <p className="text-muted-foreground">Not listed? Contact us to check if we cover your area.</p>
           </div>
         </div>
       </section>

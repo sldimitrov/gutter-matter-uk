@@ -1,7 +1,7 @@
 import { Badge, Shield, Award, Users, CheckCircle2 } from "lucide-react";
 import Seo from "../components/Seo.tsx";
 import { AccreditationCertificate, TradingStandardsBadge } from "@/components/TradingStandards";
-import { TRADING_STANDARDS_TRADER_ID } from "@/lib/business";
+import { about, settings } from "@/content";
 
 const About = () => {
   return (
@@ -15,9 +15,7 @@ const About = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">About Gutter Matter Ltd</h1>
-            <p className="text-xl text-muted-foreground">
-              Your trusted partner for professional gutters and windows cleaning  services
-            </p>
+            <p className="text-xl text-muted-foreground">{about.heroSubtitle}</p>
           </div>
         </div>
       </section>
@@ -29,27 +27,14 @@ const About = () => {
             <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
               <div>
                 <h2 className="text-3xl font-bold mb-6">Our Story</h2>
-                <p className="text-muted-foreground mb-4">
-                  At Gutter Matter Ltd, we’re proud to be a family-run business built on trust, hard work, and doing the job right the first time.
-                </p>
-                <p className="text-muted-foreground mb-2">
-                  Led by Stoyan Velev, our company is guided by traditional values — honesty, reliability, and genuine pride in every piece of work we carry out. We believe in straightforward advice, fair pricing, and treating every customer with respect.
-                </p>
-                <p className="text-muted-foreground mb-2">
-                  We specialise in all aspects of guttering, from routine cleaning to full fascia, soffit, and gutter repairs or replacements. Alongside this, we also provide professional window cleaning and conservatory cleaning, helping you keep your entire property looking its best.
-                </p>
-                <p className="text-muted-foreground mb-2">
-                  Every home and building is treated with the same care and attention we would give our own. Clean, tidy workmanship and clear communication come as standard.
-                </p>
-                <p className="text-muted-foreground mb-2">
-                  As a Checkatrade member since November 2022, we’ve worked hard to earn a strong reputation for reliability and quality. After successfully passing 12 comprehensive vetting checks, we’re proud to be recognised as a trusted specialist.
-                </p>
-                <p className="text-muted-foreground mb-2">
-                  We also provide professional internal gutter cleaning for residential and commercial properties - safely completed without the need for scaffolding. Every job includes before-and-after photos and a full report, giving you complete peace of mind.
-                </p>
-                <p className="text-muted-foreground">
-                  For us, it’s not just about gutters — it’s about looking after our community, one property at a time.
-                </p>
+                {about.story.map((paragraph, i) => (
+                  <p
+                    key={i}
+                    className={`text-muted-foreground ${i === 0 ? "mb-4" : i < about.story.length - 1 ? "mb-2" : ""}`}
+                  >
+                    {paragraph}
+                  </p>
+                ))}
               </div>
               <div className="bg-secondary p-8 rounded-lg">
                 <h3 className="text-2xl font-bold mb-6">Our Credentials</h3>
@@ -64,7 +49,7 @@ const About = () => {
                   </li>
                   <li className="flex items-start">
                     <CheckCircle2 className="w-6 h-6 text-success mr-3 flex-shrink-0 mt-0.5" />
-                    <span><strong>Trading Standards:</strong> Kent TSC approved (Trader ID {TRADING_STANDARDS_TRADER_ID})</span>
+                    <span><strong>Trading Standards:</strong> Kent TSC approved (Trader ID {settings.tradingStandardsTraderId})</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle2 className="w-6 h-6 text-success mr-3 flex-shrink-0 mt-0.5" />
@@ -80,7 +65,7 @@ const About = () => {
                   </li>
                   <li className="flex items-start">
                     <CheckCircle2 className="w-6 h-6 text-success mr-3 flex-shrink-0 mt-0.5" />
-                    <span><strong>Availability:</strong> Open 24/7, including emergency callouts</span>
+                    <span><strong>Availability:</strong> {settings.hours}</span>
                   </li>
                 </ul>
               </div>
@@ -164,7 +149,7 @@ const About = () => {
               </div>
               <div className="text-center">
                 <a
-                  href="https://www.checkatrade.com/trades/guttermatterltd"
+                  href={settings.checkatrade.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center text-primary hover:underline font-semibold"
@@ -189,7 +174,7 @@ const About = () => {
                 All members are checked and vetted by Trading Standards, and monitored continuously
                 throughout their membership.
               </p>
-              <p className="font-semibold">Trader ID: {TRADING_STANDARDS_TRADER_ID}</p>
+              <p className="font-semibold">Trader ID: {settings.tradingStandardsTraderId}</p>
             </div>
             <AccreditationCertificate />
           </div>

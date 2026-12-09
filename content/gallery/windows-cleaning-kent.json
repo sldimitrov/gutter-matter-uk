@@ -1,0 +1,21 @@
+{
+  "title": "Windows Cleaning",
+  "location": "Kent",
+  "date": "2026-06-15",
+  "featured": false,
+  "cover": "/assets/album/six/before-and-after.webp",
+  "coverAlt": "Before and after: algae and grime cleaned from uPVC window frames and sills on a red brick house in Kent",
+  "description": "",
+  "photos": [
+    "/assets/album/six/before-and-after.webp",
+    "/assets/album/six/before_after_window_collage.webp",
+    "/assets/album/six/IMG_5616.webp",
+    "/assets/album/six/IMG_5617.webp",
+    "/assets/album/six/IMG_5621.webp",
+    "/assets/album/six/IMG_5622.webp",
+    "/assets/album/six/IMG_5664.webp",
+    "/assets/album/six/IMG_5677.webp",
+    "/assets/album/six/IMG_6587.webp",
+    "/assets/album/six/IMG_6590.webp"
+  ]
+}
