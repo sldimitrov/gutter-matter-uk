@@ -5,8 +5,9 @@ import { z } from "zod";
  * at /admin, so this is the last line of defence: anything that doesn't match fails the
  * build, and the host keeps serving the previous deployment.
  *
- * Keep the max lengths here in step with the `pattern`/`maxlength` rules in
- * public/admin/config.yml — the CMS shows them as live counters, this enforces them.
+ * Keep field names and max lengths here in step with public/admin/config.yml — the CMS
+ * shows them as live counters, this enforces them. `npm run check:cms` fails if the CMS
+ * config and the files in content/ disagree on field names.
  */
 
 const text = (max: number) => z.string().trim().min(1, "Required").max(max, `Must be ${max} characters or fewer`);
@@ -34,7 +35,7 @@ export const settingsSchema = z.object({
   location: text(60),
   hours: text(80),
   hoursShort: text(30),
-  hoursNote: z.string().trim().max(120),
+  hoursNote: z.string().trim().max(120).optional().default(""),
   tradingStandardsTraderId: text(20),
   google: z.object({
     profileUrl: z.string().url(),
@@ -93,7 +94,11 @@ export const reviewsSchema = z.object({ reviews: z.array(reviewSchema) });
 export const galleryProjectSchema = z.object({
   title: text(60),
   location: text(40),
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Must be a date, YYYY-MM-DD"),
+  // The CMS date field stores YYYY-MM-DD; tolerate a trailing time and keep only the date.
+  date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}/, "Must be a date, YYYY-MM-DD")
+    .transform((value) => value.slice(0, 10)),
   featured: z.boolean().default(false),
   cover: imagePath,
   coverAlt: z.string().trim().max(200).optional().default(""),

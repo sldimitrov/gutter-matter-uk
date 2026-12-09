@@ -20,7 +20,10 @@ const PRIORITIES: Record<string, string> = {
 /** Walk dist/ and turn every emitted .html file into the URL it will be served at. */
 function urlsFromBuild(dir: string, base = ""): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    if (entry.isDirectory()) return urlsFromBuild(path.join(dir, entry.name), `${base}/${entry.name}`);
+    if (entry.isDirectory()) {
+      if (base === "" && entry.name === "admin") return []; // the CMS (public/admin) is not a page
+      return urlsFromBuild(path.join(dir, entry.name), `${base}/${entry.name}`);
+    }
     if (!entry.name.endsWith(".html")) return [];
     if (entry.name === "404.html") return []; // never list a noindex page in a sitemap
     const name = entry.name.replace(/\.html$/, "");
@@ -67,12 +70,33 @@ function contentAssetsPlugin(): Plugin {
   };
 }
 
+/**
+ * Serve the CMS (public/admin/index.html) at /admin and /admin/ in `vite dev` and `vite preview`.
+ * Without this the SPA fallback answers /admin with the site's 404 page. Production does the
+ * same with a rewrite in vercel.json.
+ */
+function adminRoutePlugin(): Plugin {
+  const rewrite = (req: { url?: string }, _res: unknown, next: () => void) => {
+    if (req.url && /^\/admin\/?(\?.*)?$/.test(req.url)) req.url = req.url.replace(/^\/admin\/?/, "/admin/index.html");
+    next();
+  };
+  return {
+    name: "admin-route",
+    configureServer(server) {
+      server.middlewares.use(rewrite);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(rewrite);
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
   },
-  plugins: [react(), contentAssetsPlugin(), mode === "development" && componentTagger()].filter(Boolean),
+  plugins: [react(), contentAssetsPlugin(), adminRoutePlugin(),mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

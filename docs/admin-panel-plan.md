@@ -36,16 +36,31 @@ All three verified — the only text differences from `main` are the intended on
 
 ## Phase B — Sveltia CMS (developer, 5–7 h)
 
-- [ ] `public/admin/index.html` + `config.yml` (GitHub backend, `main` branch).
-- [ ] Collections/singletons matching the zod schemas; required fields, character limits
-      (hero headline ~70, subtitle ~160, service description ~200, gallery title ~60), phone/email patterns,
-      ≥1 photo per project, review hint "copy word for word from Google".
-- [ ] Media: `public/assets/uploads/`, WebP ≤1600 px q80 transformations.
-- [ ] Branding: client logo in the admin.
-- [ ] Test with Sveltia's local-repository mode and on a phone.
+Shipped in the same PR as Phase A.
+
+- [x] `public/admin/index.html` + `config.yml` (GitHub backend, `main` branch, `base_url` left commented until
+      the auth Worker exists).
+- [x] Two collections: **Gallery projects** (folder, newest first, multi-photo upload) and **Website content**
+      (Contact details & links, Home page, About page, Services, Service areas, Google reviews).
+      Required fields, character counters matching the zod limits, phone/rating patterns, email/URL types,
+      ≥1 photo per project, plain-English hints (incl. "copy the review word for word from Google").
+- [x] Media: `public/assets/uploads/`; uploads converted in the browser to WebP ≤1600 px, q80 (incl. HEIC).
+- [x] Branding: `app_title` + square logo (`public/admin/logo.png`); `/admin/` disallowed in robots.txt,
+      `noindex` on the page, excluded from the sitemap.
+- [x] `npm run check:cms` — fails if `config.yml` and the files in `content/` disagree on field names.
+- [x] Admin loads and Sveltia accepts the config with no warnings (checked in the dev server).
+- [ ] **Developer to test the forms** (needs Chrome/Edge): `npm run dev`, open
+      `http://localhost:8080/admin`, "Work with Local Repository", pick the repo folder. Edit and save
+      one of each type, then `git diff content/` and `npm run build`. Check on a phone once auth is live.
+- [ ] Phone check of the admin once sign-in works.
 
 **Done when:** every content type can be created/edited/deleted from `/admin`, a save produces a valid commit,
 and the build passes.
+
+Notes:
+- Gallery file names are `YYYY-MM-<title>-<location>.json` (year/month of creation) so repeat jobs don't clash.
+- Existing album photos live outside the media folder; they still work, but the CMS media library only lists
+  new uploads.
 
 ## Phase C — Cloudflare (developer setup + small code changes, ~2 h code)
 
