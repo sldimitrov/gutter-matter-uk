@@ -1,0 +1,12 @@
+{
+  "title": "Test project",
+  "location": "London",
+  "date": "2026-12-10",
+  "featured": true,
+  "cover": "/assets/uploads/example-picture.webp",
+  "coverAlt": "",
+  "description": "",
+  "photos": [
+    "/assets/uploads/example-picture.webp"
+  ]
+}
