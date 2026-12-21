@@ -2,9 +2,11 @@ import type { z } from "zod";
 import {
   aboutSchema,
   areasSchema,
+  areaPageSchema,
   galleryProjectSchema,
   homeSchema,
   reviewsSchema,
+  servicePageSchema,
   servicesSchema,
   settingsSchema,
   type GalleryProject,
@@ -21,6 +23,8 @@ import {
 
 const files = import.meta.glob<unknown>("/content/*.json", { eager: true, import: "default" });
 const galleryFiles = import.meta.glob<unknown>("/content/gallery/*.json", { eager: true, import: "default" });
+const servicePageFiles = import.meta.glob<unknown>("/content/service-pages/*.json", { eager: true, import: "default" });
+const areaPageFiles = import.meta.glob<unknown>("/content/area-pages/*.json", { eager: true, import: "default" });
 
 function parse<S extends z.ZodTypeAny>(schema: S, file: string, data: unknown): z.output<S> {
   if (data === undefined) throw new Error(`[content] Missing file ${file}`);
@@ -52,6 +56,21 @@ export const galleryProjects: GalleryProject[] = Object.entries(galleryFiles)
     slug: file.split("/").pop()!.replace(/\.json$/, ""),
   }))
   .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+
+/** The file name without .json is the URL slug: content/area-pages/tonbridge.json -> "tonbridge". */
+const slugOf = (file: string) => file.split("/").pop()!.replace(/\.json$/, "");
+// Optional-looking name: with strictNullChecks off (tsconfig.app.json) Zod types every key as optional.
+const byName = (a: { name?: string }, b: { name?: string }) => (a.name ?? "").localeCompare(b.name ?? "");
+
+/** /services/<slug> pages, A to Z. */
+export const servicePages = Object.entries(servicePageFiles)
+  .map(([file, data]) => ({ ...parse(servicePageSchema, file.slice(1), data), slug: slugOf(file) }))
+  .sort(byName);
+
+/** /areas/<slug> pages, A to Z. */
+export const areaPages = Object.entries(areaPageFiles)
+  .map(([file, data]) => ({ ...parse(areaPageSchema, file.slice(1), data), slug: slugOf(file) }))
+  .sort(byName);
 
 /** UK display number -> E.164, e.g. "07586 366303" -> "+447586366303". */
 export function phoneE164(phone: string): string {

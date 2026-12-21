@@ -106,6 +106,30 @@ export const galleryProjectSchema = z.object({
   photos: z.array(imagePath).min(1, "Add at least one photo"),
 });
 
+/**
+ * Service and area pages (content/service-pages/*.json, content/area-pages/*.json).
+ * The file name is the URL: content/service-pages/gutter-cleaning.json -> /services/gutter-cleaning.
+ */
+const pageSection = z.object({ title: text(60), text: text(600) });
+const pageFaq = z.object({ question: text(120), answer: text(400) });
+const pageFields = {
+  name: text(40),
+  seoTitle: text(60),
+  seoDescription: text(160),
+  heading: text(80),
+  intro: text(400),
+  sections: z.array(pageSection).default([]),
+  photos: z.array(imagePath).default([]),
+  faq: z.array(pageFaq).default([]),
+};
+
+export const servicePageSchema = z.object({
+  ...pageFields,
+  // Short bullet points, e.g. "Internal and external cleaning".
+  included: z.array(text(120)).default([]),
+});
+export const areaPageSchema = z.object(pageFields);
+
 export type Settings = z.infer<typeof settingsSchema>;
 export type HomeContent = z.infer<typeof homeSchema>;
 export type AboutContent = z.infer<typeof aboutSchema>;

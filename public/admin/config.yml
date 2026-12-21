@@ -121,6 +121,147 @@ collections:
         min: 1
         hint: You can select several photos at once. Drag to change the order.
 
+  # ---------------------------------------------------------------- Service pages
+  - name: service_pages
+    label: Service pages
+    label_singular: Service page
+    description: One page per service, at /services/<web address>. The SEO title and description are set per page.
+    folder: content/service-pages
+    extension: json
+    format: json
+    create: true
+    identifier_field: name
+    slug:
+      template: "{{name}}"
+      editable: true
+    summary: "{{name}}"
+    preview_path: "/services/{{slug}}"
+    editor:
+      preview: false
+    fields:
+      - name: name
+        label: Service name
+        widget: string
+        maxlength: 40
+        hint: "e.g. Gutter Cleaning. The web address is made from this name."
+      - name: seoTitle
+        label: SEO title
+        widget: string
+        maxlength: 60
+        hint: Shown in Google results and the browser tab. Up to 60 characters.
+      - name: seoDescription
+        label: SEO description
+        widget: text
+        maxlength: 160
+        hint: Shown under the title in Google. Up to 160 characters.
+      - name: heading
+        label: Page heading
+        widget: string
+        maxlength: 80
+      - name: intro
+        label: Introduction
+        widget: text
+        maxlength: 400
+        hint: 2–3 sentences at the top of the page.
+      - name: included
+        label: What's included
+        widget: list
+        required: false
+        label_singular: item
+        field: { name: item, label: Item, widget: string, maxlength: 120 }
+        hint: Short bullet points. Leave empty to hide this part of the page.
+      - name: sections
+        label: Extra sections
+        widget: list
+        required: false
+        label_singular: section
+        summary: "{{title}}"
+        fields:
+          - { name: title, label: Heading, widget: string, maxlength: 60 }
+          - { name: text, label: Text, widget: text, maxlength: 600 }
+      - name: photos
+        label: Photos
+        widget: image
+        multiple: true
+        required: false
+        hint: Optional. Use real photos of your work.
+      - name: faq
+        label: Questions and answers
+        widget: list
+        required: false
+        label_singular: question
+        summary: "{{question}}"
+        fields:
+          - { name: question, label: Question, widget: string, maxlength: 120 }
+          - { name: answer, label: Answer, widget: text, maxlength: 400 }
+
+  # ---------------------------------------------------------------- Area pages
+  - name: area_pages
+    label: Area pages
+    label_singular: Area page
+    description: One page per town or area, at /areas/<web address>. The SEO title and description are set per page.
+    folder: content/area-pages
+    extension: json
+    format: json
+    create: true
+    identifier_field: name
+    slug:
+      template: "{{name}}"
+      editable: true
+    summary: "{{name}}"
+    preview_path: "/areas/{{slug}}"
+    editor:
+      preview: false
+    fields:
+      - name: name
+        label: Town or area
+        widget: string
+        maxlength: 40
+        hint: "e.g. Tonbridge. The web address is made from this name."
+      - name: seoTitle
+        label: SEO title
+        widget: string
+        maxlength: 60
+        hint: Shown in Google results and the browser tab. Up to 60 characters.
+      - name: seoDescription
+        label: SEO description
+        widget: text
+        maxlength: 160
+        hint: Shown under the title in Google. Up to 160 characters.
+      - name: heading
+        label: Page heading
+        widget: string
+        maxlength: 80
+      - name: intro
+        label: Introduction
+        widget: text
+        maxlength: 400
+        hint: 2–3 sentences about this area. Write something specific to it.
+      - name: sections
+        label: Extra sections
+        widget: list
+        required: false
+        label_singular: section
+        summary: "{{title}}"
+        fields:
+          - { name: title, label: Heading, widget: string, maxlength: 60 }
+          - { name: text, label: Text, widget: text, maxlength: 600 }
+      - name: photos
+        label: Photos
+        widget: image
+        multiple: true
+        required: false
+        hint: Optional. Use real photos of your work.
+      - name: faq
+        label: Questions and answers
+        widget: list
+        required: false
+        label_singular: question
+        summary: "{{question}}"
+        fields:
+          - { name: question, label: Question, widget: string, maxlength: 120 }
+          - { name: answer, label: Answer, widget: text, maxlength: 400 }
+
   # ---------------------------------------------------------------- Website content
   - name: site
     label: Website content

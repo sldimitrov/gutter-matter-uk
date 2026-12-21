@@ -19,6 +19,8 @@ import CompanyInfo from "./pages/CompanyInfo";
 import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
+import ServicePage from "./pages/ServicePage";
+import AreaPage from "./pages/AreaPage";
 import { Analytics } from "@vercel/analytics/react";
 
 const queryClient = new QueryClient();
@@ -68,6 +70,10 @@ export const routes: RouteRecord[] = [
       { path: "company-info", element: <CompanyInfo /> },
       { path: "contact", element: <Contact /> },
       { path: "privacy", element: <Privacy /> },
+      // Generated from content/service-pages and content/area-pages. The concrete URLs are
+      // listed in vite.config.ts (includedRoutes), so each one is written out at build time.
+      { path: "services/:slug", element: <ServicePage /> },
+      { path: "areas/:slug", element: <AreaPage /> },
       // Catch-all: not a static path, so it is not prerendered as its own file.
       // It handles unknown URLs client-side after hydration.
       { path: "*", element: <NotFound /> },
