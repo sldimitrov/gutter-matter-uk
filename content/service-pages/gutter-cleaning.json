@@ -1,5 +1,7 @@
 {
+  "published": true,
   "name": "Gutter Cleaning",
+  "url": "gutter-cleaning",
   "seoTitle": "Gutter Cleaning Tunbridge Wells | Gutter Matter",
   "seoDescription": "Professional gutter cleaning in Tunbridge Wells and Kent. Internal cleaning without scaffolding, with a photo report for every job.",
   "heading": "Gutter Cleaning in Tunbridge Wells & Kent",
@@ -14,14 +16,44 @@
   "sections": [
     {
       "title": "How we work",
-      "text": "You get in touch and we arrange a visit. We check the gutters, clean them and send you a report with photos of the work. Internal gutters up to 4 storeys are cleaned without scaffolding."
+      "text": "Every job follows the same steps, so you know what to expect from the first call.",
+      "points": [
+        {
+          "heading": "1. Get in touch",
+          "text": "Call or send a message. We arrange a visit at a time that suits you."
+        },
+        {
+          "heading": "2. Inspection",
+          "text": "Before we start, we check the gutters, downpipes and outlets and note their condition."
+        },
+        {
+          "heading": "3. Cleaning and report",
+          "text": "We clean the gutters and send you a written report with before and after photos."
+        }
+      ]
+    },
+    {
+      "title": "Internal or external cleaning",
+      "text": "Both are available. Internal cleaning is done from inside the gutter, so it needs no scaffolding for buildings up to 4 storeys. External cleaning removes moss, leaves and dirt from the outside of the gutter.",
+      "points": []
     }
   ],
   "photos": [
-    "/assets/album/five/IMG_1360.webp",
-    "/assets/album/five/IMG_1362.webp",
-    "/assets/album/five/IMG_1364.webp"
+    {
+      "image": "/assets/album/five/IMG_1360.webp",
+      "alt": "Leaf debris and moss cleared from a roof valley gutter in Tunbridge Wells"
+    },
+    {
+      "image": "/assets/album/five/IMG_1362.webp",
+      "alt": "Gutter Matter gutter cleaning work, example photo 2"
+    },
+    {
+      "image": "/assets/album/five/IMG_1364.webp",
+      "alt": "Gutter Matter gutter cleaning work, example photo 3"
+    }
   ],
+  "projects": ["internal-gutter-cleaning-tunbridge-wells"],
+  "showAccreditations": true,
   "faq": [
     {
       "question": "How often should gutters be cleaned?",

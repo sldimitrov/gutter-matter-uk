@@ -132,18 +132,28 @@ collections:
     create: true
     identifier_field: name
     slug:
-      template: "{{name}}"
-      editable: true
+      template: "{{url}}"
     summary: "{{name}}"
-    preview_path: "/services/{{slug}}"
+    preview_path: "/services/{{url}}"
     editor:
       preview: false
     fields:
+      - name: published
+        label: Show on the website
+        widget: boolean
+        default: false
+        hint: Off = draft. A draft is not on the website and is not in the sitemap.
       - name: name
         label: Service name
         widget: string
         maxlength: 40
-        hint: "e.g. Gutter Cleaning. The web address is made from this name."
+        hint: "e.g. Gutter Cleaning. Changing the name does not change the web address."
+      - name: url
+        label: Web address
+        widget: string
+        maxlength: 60
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Use lowercase letters, numbers and hyphens only, e.g. gutter-cleaning"]
+        hint: "The page address, e.g. gutter-cleaning gives /services/gutter-cleaning. Changing it makes the old address stop working until a redirect is set up."
       - name: seoTitle
         label: SEO title
         widget: string
@@ -177,14 +187,42 @@ collections:
         label_singular: section
         summary: "{{title}}"
         fields:
-          - { name: title, label: Heading, widget: string, maxlength: 60 }
+          - { name: title, label: Heading (H2), widget: string, maxlength: 60 }
           - { name: text, label: Text, widget: text, maxlength: 600 }
+          - name: points
+            label: Sub-headings (H3)
+            widget: list
+            required: false
+            label_singular: sub-heading
+            summary: "{{heading}}"
+            fields:
+              - { name: heading, label: Heading (H3), widget: string, maxlength: 60 }
+              - { name: text, label: Text, widget: text, maxlength: 300 }
       - name: photos
         label: Photos
-        widget: image
+        widget: list
+        required: false
+        label_singular: photo
+        summary: "{{alt}}"
+        hint: Optional. Every photo needs a description (ALT text) for Google and screen readers.
+        fields:
+          - { name: image, label: Photo, widget: image }
+          - { name: alt, label: Description (ALT text), widget: string, maxlength: 200, hint: "What the photo shows, e.g. Gutter cleaned on a Crowborough house" }
+      - name: projects
+        label: Completed work
+        widget: relation
+        collection: gallery
+        value_field: "{{slug}}"
+        search_fields: [title, location]
+        display_fields: [title, location]
         multiple: true
         required: false
-        hint: Optional. Use real photos of your work.
+        hint: Gallery projects shown as completed work on this page. Leave empty to hide the section.
+      - name: showAccreditations
+        label: Show accreditations
+        widget: boolean
+        default: false
+        hint: Shows the Kent Trading Standards and Checkatrade accreditations.
       - name: faq
         label: Questions and answers
         widget: list
@@ -206,18 +244,28 @@ collections:
     create: true
     identifier_field: name
     slug:
-      template: "{{name}}"
-      editable: true
+      template: "{{url}}"
     summary: "{{name}}"
-    preview_path: "/areas/{{slug}}"
+    preview_path: "/areas/{{url}}"
     editor:
       preview: false
     fields:
+      - name: published
+        label: Show on the website
+        widget: boolean
+        default: false
+        hint: Off = draft. A draft is not on the website and is not in the sitemap.
       - name: name
         label: Town or area
         widget: string
         maxlength: 40
-        hint: "e.g. Tonbridge. The web address is made from this name."
+        hint: "e.g. Tonbridge. Changing the name does not change the web address."
+      - name: url
+        label: Web address
+        widget: string
+        maxlength: 60
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Use lowercase letters, numbers and hyphens only, e.g. tonbridge"]
+        hint: "The page address, e.g. tonbridge gives /areas/tonbridge. Changing it makes the old address stop working until a redirect is set up."
       - name: seoTitle
         label: SEO title
         widget: string
@@ -244,14 +292,42 @@ collections:
         label_singular: section
         summary: "{{title}}"
         fields:
-          - { name: title, label: Heading, widget: string, maxlength: 60 }
+          - { name: title, label: Heading (H2), widget: string, maxlength: 60 }
           - { name: text, label: Text, widget: text, maxlength: 600 }
+          - name: points
+            label: Sub-headings (H3)
+            widget: list
+            required: false
+            label_singular: sub-heading
+            summary: "{{heading}}"
+            fields:
+              - { name: heading, label: Heading (H3), widget: string, maxlength: 60 }
+              - { name: text, label: Text, widget: text, maxlength: 300 }
       - name: photos
         label: Photos
-        widget: image
+        widget: list
+        required: false
+        label_singular: photo
+        summary: "{{alt}}"
+        hint: Optional. Every photo needs a description (ALT text) for Google and screen readers.
+        fields:
+          - { name: image, label: Photo, widget: image }
+          - { name: alt, label: Description (ALT text), widget: string, maxlength: 200, hint: "What the photo shows, e.g. Gutter cleaned on a Crowborough house" }
+      - name: projects
+        label: Completed work
+        widget: relation
+        collection: gallery
+        value_field: "{{slug}}"
+        search_fields: [title, location]
+        display_fields: [title, location]
         multiple: true
         required: false
-        hint: Optional. Use real photos of your work.
+        hint: Gallery projects shown as completed work on this page. Leave empty to hide the section.
+      - name: showAccreditations
+        label: Show accreditations
+        widget: boolean
+        default: false
+        hint: Shows the Kent Trading Standards and Checkatrade accreditations.
       - name: faq
         label: Questions and answers
         widget: list

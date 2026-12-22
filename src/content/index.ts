@@ -57,20 +57,40 @@ export const galleryProjects: GalleryProject[] = Object.entries(galleryFiles)
   }))
   .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 
-/** The file name without .json is the URL slug: content/area-pages/tonbridge.json -> "tonbridge". */
-const slugOf = (file: string) => file.split("/").pop()!.replace(/\.json$/, "");
 // Optional-looking name: with strictNullChecks off (tsconfig.app.json) Zod types every key as optional.
 const byName = (a: { name?: string }, b: { name?: string }) => (a.name ?? "").localeCompare(b.name ?? "");
 
-/** /services/<slug> pages, A to Z. */
-export const servicePages = Object.entries(servicePageFiles)
-  .map(([file, data]) => ({ ...parse(servicePageSchema, file.slice(1), data), slug: slugOf(file) }))
-  .sort(byName);
+/** Two pages with the same web address would overwrite each other: fail the build instead. */
+function assertUniqueUrls(kind: string, pages: { url?: string; name?: string }[]) {
+  const seen = new Set<string>();
+  for (const page of pages) {
+    if (seen.has(page.url)) throw new Error(`[content] Two ${kind} pages use the web address "${page.url}"`);
+    seen.add(page.url);
+  }
+}
 
-/** /areas/<slug> pages, A to Z. */
-export const areaPages = Object.entries(areaPageFiles)
-  .map(([file, data]) => ({ ...parse(areaPageSchema, file.slice(1), data), slug: slugOf(file) }))
+/** Every service page file, drafts included. The address is the page's `url` field. */
+const allServicePages = Object.entries(servicePageFiles)
+  .map(([file, data]) => {
+    const page = parse(servicePageSchema, file.slice(1), data);
+    return { ...page, slug: page.url };
+  })
   .sort(byName);
+assertUniqueUrls("service", allServicePages);
+
+/** Every area page file, drafts included. */
+const allAreaPages = Object.entries(areaPageFiles)
+  .map(([file, data]) => {
+    const page = parse(areaPageSchema, file.slice(1), data);
+    return { ...page, slug: page.url };
+  })
+  .sort(byName);
+assertUniqueUrls("area", allAreaPages);
+
+/** Published service pages, A to Z (/services/<url>). Drafts are not used anywhere on the site. */
+export const servicePages = allServicePages.filter((page) => page.published);
+/** Published area pages, A to Z (/areas/<url>). */
+export const areaPages = allAreaPages.filter((page) => page.published);
 
 /** UK display number -> E.164, e.g. "07586 366303" -> "+447586366303". */
 export function phoneE164(phone: string): string {

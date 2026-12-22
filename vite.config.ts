@@ -17,14 +17,24 @@ const PRIORITIES: Record<string, string> = {
   "/privacy": "0.2",
 };
 
-/** One URL per JSON file in content/<folder>, e.g. content/area-pages/tonbridge.json -> /areas/tonbridge. */
+/**
+ * One URL per JSON file in content/<folder>, taken from each file's `url` field:
+ * a page with "url": "tonbridge" is built at /areas/tonbridge. Must match src/content/index.ts.
+ */
 function contentPageUrls(folder: string, prefix: string): string[] {
   const dir = path.resolve(__dirname, "content", folder);
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir)
     .filter((file) => file.endsWith(".json"))
-    .map((file) => `${prefix}/${file.replace(/\.json$/, "")}`);
+    .map((file) => ({ file, data: JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")) }))
+    .filter(({ data }) => data.published === true) // drafts get no page and no sitemap entry
+    .map(({ file, data }) => {
+      if (typeof data.url !== "string" || !data.url) {
+        throw new Error(`[content] ${folder}/${file} has no "url" field`);
+      }
+      return `${prefix}/${data.url}`;
+    });
 }
 
 /** Walk dist/ and turn every emitted .html file into the URL it will be served at. */

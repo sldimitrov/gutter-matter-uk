@@ -110,17 +110,38 @@ export const galleryProjectSchema = z.object({
  * Service and area pages (content/service-pages/*.json, content/area-pages/*.json).
  * The file name is the URL: content/service-pages/gutter-cleaning.json -> /services/gutter-cleaning.
  */
-const pageSection = z.object({ title: text(60), text: text(600) });
+// H2 = section title. Each point inside a section is an H3 heading with its own text.
+const pagePoint = z.object({ heading: text(60), text: text(300) });
+const pageSection = z.object({
+  title: text(60),
+  text: text(600),
+  points: z.array(pagePoint).default([]),
+});
+const pagePhoto = z.object({ image: imagePath, alt: text(200) });
 const pageFaq = z.object({ question: text(120), answer: text(400) });
 const pageFields = {
+  // false = draft: not on the website, not in the sitemap, not linked from other pages.
+  published: z.boolean().default(false),
   name: text(40),
+  // The web address: /services/<url> or /areas/<url>. Read from here, not from the file name,
+  // so changing it in the CMS changes the page address.
+  url: z
+    .string()
+    .trim()
+    .min(1, "Required")
+    .max(60, "Must be 60 characters or fewer")
+    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Use lowercase letters, numbers and hyphens only, e.g. gutter-cleaning"),
   seoTitle: text(60),
   seoDescription: text(160),
   heading: text(80),
   intro: text(400),
   sections: z.array(pageSection).default([]),
-  photos: z.array(imagePath).default([]),
+  photos: z.array(pagePhoto).default([]),
   faq: z.array(pageFaq).default([]),
+  // Gallery project slugs (content/gallery file names) shown as "completed work".
+  projects: z.array(z.string().trim().min(1)).default([]),
+  // Show the Trading Standards and Checkatrade accreditations.
+  showAccreditations: z.boolean().default(false),
 };
 
 export const servicePageSchema = z.object({

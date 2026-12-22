@@ -1,13 +1,18 @@
 import { useParams } from "react-router-dom";
 import PageTemplate from "@/components/PageTemplate";
 import NotFound from "./NotFound";
-import { areaPages, servicePages } from "@/content";
+import { areaPages, galleryProjects, servicePages } from "@/content";
 
-/** /services/<slug>, built from content/service-pages/<slug>.json. */
+/** /services/<url>, built from content/service-pages/<file>.json. */
 const ServicePage = () => {
   const { slug } = useParams();
   const page = servicePages.find((p) => p.slug === slug);
   if (!page) return <NotFound />;
+
+  // Keep the order the editor picked, and skip any project that no longer exists.
+  const projects = page.projects
+    .map((projectSlug) => galleryProjects.find((project) => project.slug === projectSlug))
+    .filter(Boolean);
 
   return (
     <PageTemplate
@@ -19,6 +24,8 @@ const ServicePage = () => {
       sections={page.sections}
       photos={page.photos}
       faq={page.faq}
+      projects={projects}
+      showAccreditations={page.showAccreditations}
       linkGroups={[
         {
           title: "Areas we cover",
