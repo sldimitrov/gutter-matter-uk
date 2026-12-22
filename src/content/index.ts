@@ -6,8 +6,7 @@ import {
   galleryProjectSchema,
   homeSchema,
   reviewsSchema,
-  servicePageSchema,
-  servicesSchema,
+  serviceSchema,
   settingsSchema,
   type GalleryProject,
 } from "./schema";
@@ -23,7 +22,7 @@ import {
 
 const files = import.meta.glob<unknown>("/content/*.json", { eager: true, import: "default" });
 const galleryFiles = import.meta.glob<unknown>("/content/gallery/*.json", { eager: true, import: "default" });
-const servicePageFiles = import.meta.glob<unknown>("/content/service-pages/*.json", { eager: true, import: "default" });
+const serviceFiles = import.meta.glob<unknown>("/content/services/*.json", { eager: true, import: "default" });
 const areaPageFiles = import.meta.glob<unknown>("/content/area-pages/*.json", { eager: true, import: "default" });
 
 function parse<S extends z.ZodTypeAny>(schema: S, file: string, data: unknown): z.output<S> {
@@ -44,7 +43,6 @@ const single = <S extends z.ZodTypeAny>(schema: S, name: string) =>
 export const settings = single(settingsSchema, "settings");
 export const home = single(homeSchema, "home");
 export const about = single(aboutSchema, "about");
-export const services = single(servicesSchema, "services").services;
 export const areas = single(areasSchema, "areas").areas;
 /** In display order — the first three are featured on the home page. */
 export const reviews = single(reviewsSchema, "reviews").reviews;
@@ -69,14 +67,17 @@ function assertUniqueUrls(kind: string, pages: { url?: string; name?: string }[]
   }
 }
 
-/** Every service page file, drafts included. The address is the page's `url` field. */
-const allServicePages = Object.entries(servicePageFiles)
+/**
+ * Every service, in the order set in the CMS (position). These are the boxes on /services and the
+ * homepage, including services without their own page.
+ */
+export const services = Object.entries(serviceFiles)
   .map(([file, data]) => {
-    const page = parse(servicePageSchema, file.slice(1), data);
-    return { ...page, slug: page.url };
+    const service = parse(serviceSchema, file.slice(1), data);
+    return { ...service, slug: service.url };
   })
-  .sort(byName);
-assertUniqueUrls("service", allServicePages);
+  .sort((a, b) => a.position - b.position || byName(a, b));
+assertUniqueUrls("service", services.filter((service) => service.url));
 
 /** Every area page file, drafts included. */
 const allAreaPages = Object.entries(areaPageFiles)
@@ -87,10 +88,15 @@ const allAreaPages = Object.entries(areaPageFiles)
   .sort(byName);
 assertUniqueUrls("area", allAreaPages);
 
-/** Published service pages, A to Z (/services/<url>). Drafts are not used anywhere on the site. */
-export const servicePages = allServicePages.filter((page) => page.published);
+/** Services with their own page (published), in the CMS order (/services/<url>). */
+export const servicePages = services.filter((service) => service.published);
 /** Published area pages, A to Z (/areas/<url>). */
 export const areaPages = allAreaPages.filter((page) => page.published);
+
+/** A service box links to its own page when that page is published; otherwise it stays a plain box. */
+export function serviceHref(service: { published?: boolean; url?: string }): string | undefined {
+  return service.published && service.url ? `/services/${service.url}` : undefined;
+}
 
 /** UK display number -> E.164, e.g. "07586 366303" -> "+447586366303". */
 export function phoneE164(phone: string): string {

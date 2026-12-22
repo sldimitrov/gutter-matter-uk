@@ -3,7 +3,7 @@ import PageTemplate from "@/components/PageTemplate";
 import NotFound from "./NotFound";
 import { areaPages, galleryProjects, servicePages } from "@/content";
 
-/** /services/<url>, built from content/service-pages/<file>.json. */
+/** /services/<url>, built from the published entries in content/services/. */
 const ServicePage = () => {
   const { slug } = useParams();
   const page = servicePages.find((p) => p.slug === slug);

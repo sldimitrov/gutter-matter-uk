@@ -17,7 +17,7 @@ import GoogleRating from "@/components/GoogleRating";
 import { TradingStandardsBadge } from "@/components/TradingStandards";
 import ReviewCard from "@/components/ReviewCard";
 import AreaList from "@/components/AreaList";
-import { coverAlt, galleryProjects, home, phoneHref, reviews, services, settings } from "@/content";
+import { coverAlt, galleryProjects, home, phoneHref, reviews, serviceHref, services, settings } from "@/content";
 import { serviceIcons } from "@/content/icons";
 
 // The first three reviews in content/reviews.json are the featured ones.
@@ -161,10 +161,11 @@ const Home = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuredServices.map((service) => (
               <ServiceCard
-                key={service.title}
+                key={service.name}
                 icon={serviceIcons[service.icon]}
-                title={service.title}
+                title={service.name}
                 description={service.description}
+                href={serviceHref(service)}
               />
             ))}
           </div>

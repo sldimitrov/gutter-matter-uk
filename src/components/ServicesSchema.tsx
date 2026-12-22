@@ -5,7 +5,7 @@ import { areaServed } from "./BusinessSchema";
 const SITE = "https://guttermatter.com";
 
 /**
- * Service structured data for the /services page, built from the same content/services.json
+ * Service structured data for the /services page, built from the same content/services/ entries
  * as the cards on that page, so the two can't drift apart.
  *
  * `provider` points at the @id of the business declared by BusinessSchema, linking these
@@ -21,9 +21,9 @@ export default function ServicesSchema() {
       position: i + 1,
       item: {
         "@type": "Service",
-        name: service.title,
+        name: service.name,
         description: service.description,
-        serviceType: service.title,
+        serviceType: service.name,
         provider: { "@id": `${SITE}/#business` },
         areaServed,
       },

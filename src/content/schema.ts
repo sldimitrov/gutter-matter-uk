@@ -70,13 +70,63 @@ export const aboutSchema = z.object({
   story: z.array(text(600)).min(1, "Add at least one paragraph"),
 });
 
-export const serviceSchema = z.object({
-  title: text(40),
-  description: text(200),
-  icon: z.enum(SERVICE_ICONS),
-  featured: z.boolean().default(false),
+// H2 = section title. Each point inside a section is an H3 heading with its own text.
+const pagePoint = z.object({ heading: text(60), text: text(300) });
+const pageSection = z.object({
+  title: text(60),
+  text: text(600),
+  points: z.array(pagePoint).default([]),
 });
-export const servicesSchema = z.object({ services: z.array(serviceSchema).min(1) });
+const pagePhoto = z.object({ image: imagePath, alt: text(200) });
+const pageFaq = z.object({ question: text(120), answer: text(400) });
+
+/**
+ * One service = one file in content/services/. It is always the box on /services (and on the
+ * homepage when "featured"). Turning on "published" also gives it its own page at /services/<url>.
+ */
+const URL_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const SERVICE_PAGE_REQUIRED = [
+  ["url", "web address"],
+  ["seoTitle", "SEO title"],
+  ["seoDescription", "SEO description"],
+  ["heading", "page heading"],
+  ["intro", "introduction"],
+] as const;
+
+export const serviceSchema = z
+  .object({
+    // Order of the boxes on /services (1 = first).
+    position: z.number().int().min(1).default(99),
+    name: text(40),
+    description: text(200),
+    icon: z.enum(SERVICE_ICONS),
+    featured: z.boolean().default(false),
+    // Off = the box shows without a link. On = the box links to the service page below.
+    published: z.boolean().default(false),
+    // Web address of the page: /services/<url>. Required when published.
+    url: z
+      .string()
+      .trim()
+      .max(60, "Must be 60 characters or fewer")
+      .refine((value) => value === "" || URL_PATTERN.test(value), "Use lowercase letters, numbers and hyphens only"),
+    seoTitle: z.string().trim().max(60).default(""),
+    seoDescription: z.string().trim().max(160).default(""),
+    heading: z.string().trim().max(80).default(""),
+    intro: z.string().trim().max(400).default(""),
+    included: z.array(text(120)).default([]),
+    sections: z.array(pageSection).default([]),
+    photos: z.array(pagePhoto).default([]),
+    faq: z.array(pageFaq).default([]),
+    // Gallery project slugs (content/gallery file names) shown as "completed work".
+    projects: z.array(z.string().trim().min(1)).default([]),
+    showAccreditations: z.boolean().default(false),
+  })
+  .superRefine((service, ctx) => {
+    if (!service.published) return;
+    for (const [key, label] of SERVICE_PAGE_REQUIRED) {
+      if (!service[key]) ctx.addIssue({ code: z.ZodIssueCode.custom, path: [key], message: `Needed to show the page: ${label}` });
+    }
+  });
 
 export const areaSchema = z.object({
   name: text(40),
@@ -107,18 +157,9 @@ export const galleryProjectSchema = z.object({
 });
 
 /**
- * Service and area pages (content/service-pages/*.json, content/area-pages/*.json).
- * The file name is the URL: content/service-pages/gutter-cleaning.json -> /services/gutter-cleaning.
+ * Area pages (content/area-pages/*.json). The address is the `url` field: "url": "tonbridge" -> /areas/tonbridge.
+ * Service pages are part of the service entry above (content/services/*.json).
  */
-// H2 = section title. Each point inside a section is an H3 heading with its own text.
-const pagePoint = z.object({ heading: text(60), text: text(300) });
-const pageSection = z.object({
-  title: text(60),
-  text: text(600),
-  points: z.array(pagePoint).default([]),
-});
-const pagePhoto = z.object({ image: imagePath, alt: text(200) });
-const pageFaq = z.object({ question: text(120), answer: text(400) });
 const pageFields = {
   // false = draft: not on the website, not in the sitemap, not linked from other pages.
   published: z.boolean().default(false),
@@ -144,11 +185,6 @@ const pageFields = {
   showAccreditations: z.boolean().default(false),
 };
 
-export const servicePageSchema = z.object({
-  ...pageFields,
-  // Short bullet points, e.g. "Internal and external cleaning".
-  included: z.array(text(120)).default([]),
-});
 export const areaPageSchema = z.object(pageFields);
 
 export type Settings = z.infer<typeof settingsSchema>;

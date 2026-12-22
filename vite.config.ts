@@ -136,7 +136,7 @@ export default defineConfig(({ mode }) => ({
       // Service and area pages: one URL per JSON file in their content folder.
       return [
         ...paths,
-        ...contentPageUrls("service-pages", "/services"),
+        ...contentPageUrls("services", "/services"),
         ...contentPageUrls("area-pages", "/areas"),
         "/404",
       ];

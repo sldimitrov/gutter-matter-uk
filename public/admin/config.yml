@@ -121,56 +121,93 @@ collections:
         min: 1
         hint: You can select several photos at once. Drag to change the order.
 
-  # ---------------------------------------------------------------- Service pages
-  - name: service_pages
-    label: Service pages
-    label_singular: Service page
-    description: One page per service, at /services/<web address>. The SEO title and description are set per page.
-    folder: content/service-pages
+  # ---------------------------------------------------------------- Services
+  - name: services
+    label: Services
+    label_singular: Service
+    description: One entry per service. It is the box on the Services page (and on the home page when featured). Turn on "Show its own page" to give it a page with the details below.
+    folder: content/services
     extension: json
     format: json
     create: true
     identifier_field: name
     slug:
-      template: "{{url}}"
+      template: "{{name}}"
     summary: "{{name}}"
     preview_path: "/services/{{url}}"
     editor:
       preview: false
     fields:
-      - name: published
-        label: Show on the website
-        widget: boolean
-        default: false
-        hint: Off = draft. A draft is not on the website and is not in the sitemap.
+      - name: position
+        label: Position on the Services page
+        widget: number
+        value_type: int
+        min: 1
+        default: 99
+        hint: "1 = first. The boxes are sorted by this number."
       - name: name
         label: Service name
         widget: string
         maxlength: 40
-        hint: "e.g. Gutter Cleaning. Changing the name does not change the web address."
+        hint: Shown on the box and as the page title. Changing the name does not change the web address.
+      - name: description
+        label: Box text
+        widget: text
+        maxlength: 200
+        hint: Short text shown on the box.
+      - name: icon
+        label: Icon
+        widget: select
+        default: droplets
+        options:
+          - { label: Water drops, value: droplets }
+          - { label: Sparkles, value: sparkles }
+          - { label: Paint bucket, value: paint-bucket }
+          - { label: Spanner, value: wrench }
+          - { label: Circular arrow, value: rotate }
+          - { label: House, value: home }
+          - { label: Wind, value: wind }
+          - { label: Building, value: building }
+          - { label: Shield, value: shield-check }
+          - { label: Camera, value: camera }
+      - name: featured
+        label: Show on home page
+        widget: boolean
+        default: false
+        hint: Shown under “Our Professional Services” on the home page. Three works best.
+      - name: published
+        label: Show its own page
+        widget: boolean
+        default: false
+        hint: Off = the box has no link. On = the box links to the page below. The web address and SEO fields are then required.
       - name: url
         label: Web address
         widget: string
+        required: false
         maxlength: 60
         pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Use lowercase letters, numbers and hyphens only, e.g. gutter-cleaning"]
         hint: "The page address, e.g. gutter-cleaning gives /services/gutter-cleaning. Changing it makes the old address stop working until a redirect is set up."
       - name: seoTitle
         label: SEO title
         widget: string
+        required: false
         maxlength: 60
         hint: Shown in Google results and the browser tab. Up to 60 characters.
       - name: seoDescription
         label: SEO description
         widget: text
+        required: false
         maxlength: 160
         hint: Shown under the title in Google. Up to 160 characters.
       - name: heading
         label: Page heading
         widget: string
+        required: false
         maxlength: 80
       - name: intro
         label: Introduction
         widget: text
+        required: false
         maxlength: 400
         hint: 2–3 sentences at the top of the page.
       - name: included
@@ -217,7 +254,7 @@ collections:
         display_fields: [title, location]
         multiple: true
         required: false
-        hint: Gallery projects shown as completed work on this page. Leave empty to hide the section.
+        hint: Gallery projects shown as completed work on this service's page. Leave empty to hide the section.
       - name: showAccreditations
         label: Show accreditations
         widget: boolean
@@ -466,42 +503,6 @@ collections:
               label: Paragraph
               widget: text
               maxlength: 600
-
-      - name: services
-        label: Services
-        file: content/services.json
-        preview_path: /services
-        fields:
-          - name: services
-            label: Services
-            label_singular: service
-            widget: list
-            min: 1
-            summary: "{{title}}"
-            hint: Drag to change the order on the Services page.
-            fields:
-              - { name: title, label: Name, widget: string, maxlength: 40 }
-              - { name: description, label: Description, widget: text, maxlength: 200 }
-              - name: icon
-                label: Icon
-                widget: select
-                default: droplets
-                options:
-                  - { label: Water drops, value: droplets }
-                  - { label: Sparkles, value: sparkles }
-                  - { label: Paint bucket, value: paint-bucket }
-                  - { label: Spanner, value: wrench }
-                  - { label: Circular arrow, value: rotate }
-                  - { label: House, value: home }
-                  - { label: Wind, value: wind }
-                  - { label: Building, value: building }
-                  - { label: Shield, value: shield-check }
-                  - { label: Camera, value: camera }
-              - name: featured
-                label: Show on home page
-                widget: boolean
-                default: false
-                hint: Shown under “Our Professional Services” on the home page. Three works best.
 
       - name: areas
         label: Service areas

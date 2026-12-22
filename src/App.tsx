@@ -70,7 +70,7 @@ export const routes: RouteRecord[] = [
       { path: "company-info", element: <CompanyInfo /> },
       { path: "contact", element: <Contact /> },
       { path: "privacy", element: <Privacy /> },
-      // Generated from content/service-pages and content/area-pages. The concrete URLs are
+      // Generated from content/services and content/area-pages. The concrete URLs are
       // listed in vite.config.ts (includedRoutes), so each one is written out at build time.
       { path: "services/:slug", element: <ServicePage /> },
       { path: "areas/:slug", element: <AreaPage /> },

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { serviceIcons } from "@/content/icons";
 import Seo from "../components/Seo.tsx";
 import ServicesSchema from "../components/ServicesSchema.tsx";
-import { phoneHref, servicePages, services, settings } from "@/content";
+import { phoneHref, serviceHref, services, settings } from "@/content";
 
 const Services = () => {
   return (
@@ -32,36 +32,16 @@ const Services = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {services.map((service) => (
               <ServiceCard
-                key={service.title}
+                key={service.name}
                 icon={serviceIcons[service.icon]}
-                title={service.title}
+                title={service.name}
                 description={service.description}
+                href={serviceHref(service)}
               />
             ))}
           </div>
         </div>
       </section>
-
-      {/* Links to the individual service pages (content/service-pages) */}
-      {servicePages.length > 0 && (
-        <section className="pb-20">
-          <div className="container mx-auto px-4 max-w-4xl text-center">
-            <h2 className="text-3xl font-bold mb-6">Find out more about each service</h2>
-            <ul className="flex flex-wrap justify-center gap-3">
-              {servicePages.map((page) => (
-                <li key={page.slug}>
-                  <Link
-                    to={`/services/${page.slug}`}
-                    className="inline-block rounded-full border bg-background px-4 py-2 font-medium shadow-sm hover:bg-secondary"
-                  >
-                    {page.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
 
       {/* Why Choose Our Services */}
       <section className="py-20 bg-secondary">
