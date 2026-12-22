@@ -5,7 +5,7 @@
   "icon": "sparkles",
   "featured": false,
   "published": false,
-  "url": "",
+  "url": "external",
   "seoTitle": "",
   "seoDescription": "",
   "heading": "",
@@ -13,7 +13,7 @@
   "included": [],
   "sections": [],
   "photos": [],
-  "faq": [],
   "projects": [],
-  "showAccreditations": false
+  "showAccreditations": false,
+  "faq": []
 }
