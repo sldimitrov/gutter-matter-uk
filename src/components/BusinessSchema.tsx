@@ -43,7 +43,7 @@ export default function BusinessSchema() {
       name: "Guttering Services",
       itemListElement: services.map((service) => ({
         "@type": "Offer",
-        itemOffered: { "@type": "Service", name: service.title },
+        itemOffered: { "@type": "Service", name: service.name },
       })),
     },
     sameAs: [settings.checkatrade.url, settings.facebookUrl, settings.google.profileUrl],

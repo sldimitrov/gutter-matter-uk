@@ -17,6 +17,26 @@ const PRIORITIES: Record<string, string> = {
   "/privacy": "0.2",
 };
 
+/**
+ * One URL per JSON file in content/<folder>, taken from each file's `url` field:
+ * a page with "url": "tonbridge" is built at /areas/tonbridge. Must match src/content/index.ts.
+ */
+function contentPageUrls(folder: string, prefix: string): string[] {
+  const dir = path.resolve(__dirname, "content", folder);
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((file) => file.endsWith(".json"))
+    .map((file) => ({ file, data: JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")) }))
+    .filter(({ data }) => data.published === true) // drafts get no page and no sitemap entry
+    .map(({ file, data }) => {
+      if (typeof data.url !== "string" || !data.url) {
+        throw new Error(`[content] ${folder}/${file} has no "url" field`);
+      }
+      return `${prefix}/${data.url}`;
+    });
+}
+
 /** Walk dist/ and turn every emitted .html file into the URL it will be served at. */
 function urlsFromBuild(dir: string, base = ""): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -113,7 +133,13 @@ export default defineConfig(({ mode }) => ({
       // The catch-all "*" route has no concrete path, so it is never prerendered on its
       // own. Rendering it at /404 produces dist/404.html, which Vercel serves — with a
       // real 404 status — for any URL that has no matching file.
-      return [...paths, "/404"];
+      // Service and area pages: one URL per JSON file in their content folder.
+      return [
+        ...paths,
+        ...contentPageUrls("services", "/services"),
+        ...contentPageUrls("area-pages", "/areas"),
+        "/404",
+      ];
     },
     onFinished() {
       // Generate the sitemap from what was actually built, rather than maintaining a
@@ -126,7 +152,8 @@ export default defineConfig(({ mode }) => ({
       const body = urls
         .map((u) => {
           const loc = `${SITE}${u === "/" ? "/" : u}`;
-          const priority = PRIORITIES[u] ?? "0.6";
+          const isLocalPage = u.startsWith("/services/") || u.startsWith("/areas/");
+          const priority = PRIORITIES[u] ?? (isLocalPage ? "0.8" : "0.6");
           return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${priority}</priority>\n  </url>`;
         })
         .join("\n");
