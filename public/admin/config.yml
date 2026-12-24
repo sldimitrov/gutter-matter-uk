@@ -253,6 +253,17 @@ collections:
         label_singular: item
         field: { name: item, label: Item, widget: string, maxlength: 120 }
         hint: Short bullet points. Leave empty to hide this part of the page.
+      - name: heroImage
+        label: Main photo (top of the page)
+        widget: image
+        required: false
+        hint: Shown at the top of the page, next to the heading. Optional. Use a landscape photo of your work.
+      - name: heroAlt
+        label: Main photo description (ALT text)
+        widget: string
+        required: false
+        maxlength: 200
+        hint: What the photo shows, e.g. Gutter cleaned on a house in Tunbridge Wells.
       - name: sections
         label: Extra sections
         widget: list
@@ -316,58 +327,89 @@ collections:
           - { name: question, label: Question, widget: string, maxlength: 120 }
           - { name: answer, label: Answer, widget: text, maxlength: 400 }
 
-  # ---------------------------------------------------------------- Area pages
-  - name: area_pages
-    label: Area pages
-    label_singular: Area page
-    description: One page per town or area, at /areas/<web address>. The SEO title and description are set per page.
-    folder: content/area-pages
+  # ---------------------------------------------------------------- Areas
+  - name: areas
+    label: Areas
+    label_singular: Area
+    description: One entry per town or area. Every area is a chip on the Home, Contact and Company Info pages. Turn on "Show its own page" to give it a page with the details below.
+    folder: content/areas
     extension: json
     format: json
     create: true
     identifier_field: name
     slug:
-      template: "{{url}}"
+      template: "{{name}}"
     summary: "{{name}}"
     preview_path: "/areas/{{url}}"
     editor:
       preview: false
     fields:
-      - name: published
-        label: Show on the website
-        widget: boolean
-        default: false
-        hint: Off = draft. A draft is not on the website and is not in the sitemap.
+      - name: position
+        label: Position in the list
+        widget: number
+        value_type: int
+        min: 1
+        default: 99
+        hint: "1 = first. The areas are sorted by this number."
       - name: name
         label: Town or area
         widget: string
         maxlength: 40
         hint: "e.g. Tonbridge. Changing the name does not change the web address."
+      - name: kind
+        label: Type
+        widget: select
+        default: town
+        options:
+          - { label: Town or village, value: town }
+          - { label: City, value: city }
+          - { label: County or region, value: county }
+      - name: published
+        label: Show its own page
+        widget: boolean
+        default: false
+        hint: Off = the chip has no link. On = the chip links to the page below. The web address and SEO fields are then required.
       - name: url
         label: Web address
         widget: string
+        required: false
         maxlength: 60
         pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Use lowercase letters, numbers and hyphens only, e.g. tonbridge"]
         hint: "The page address, e.g. tonbridge gives /areas/tonbridge. Changing it makes the old address stop working until a redirect is set up."
       - name: seoTitle
         label: SEO title
         widget: string
+        required: false
         maxlength: 60
         hint: Shown in Google results and the browser tab. Up to 60 characters.
       - name: seoDescription
         label: SEO description
         widget: text
+        required: false
         maxlength: 160
         hint: Shown under the title in Google. Up to 160 characters.
       - name: heading
         label: Page heading
         widget: string
+        required: false
         maxlength: 80
       - name: intro
         label: Introduction
         widget: text
+        required: false
         maxlength: 400
-        hint: 2–3 sentences about this area. Write something specific to it.
+        hint: 2–3 sentences at the top of the page.
+      - name: heroImage
+        label: Main photo (top of the page)
+        widget: image
+        required: false
+        hint: Shown at the top of the page, next to the heading. Optional. Use a landscape photo of your work.
+      - name: heroAlt
+        label: Main photo description (ALT text)
+        widget: string
+        required: false
+        maxlength: 200
+        hint: What the photo shows, e.g. Gutter cleaned on a house in Tunbridge Wells.
       - name: sections
         label: Extra sections
         widget: list
@@ -560,26 +602,4 @@ collections:
               widget: text
               maxlength: 600
 
-      - name: areas
-        label: Service areas
-        file: content/areas.json
-        preview_path: /contact
-        fields:
-          - name: areas
-            label: Areas we cover
-            label_singular: area
-            widget: list
-            min: 1
-            summary: "{{name}}"
-            hint: Shown on the Home, Contact and Company Info pages, and told to Google. Drag to change the order.
-            fields:
-              - { name: name, label: Town or area, widget: string, maxlength: 40 }
-              - name: kind
-                label: Type
-                widget: select
-                default: town
-                options:
-                  - { label: Town or village, value: town }
-                  - { label: City, value: city }
-                  - { label: County or region, value: county }
 

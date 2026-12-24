@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Check, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Seo from "@/components/Seo";
+import GoogleRating from "@/components/GoogleRating";
 import ReviewCard from "@/components/ReviewCard";
 import { AccreditationCertificate, TradingStandardsBadge } from "@/components/TradingStandards";
 import { coverAlt, phoneHref, reviews, settings } from "@/content";
@@ -20,6 +21,9 @@ type PageTemplateProps = {
   /** The page's H1. */
   heading: string;
   intro: string;
+  /** Main photo at the top of the page. Empty = text only. */
+  heroImage?: string;
+  heroAlt?: string;
   /** Bullet points, shown only on service pages. */
   included?: string[];
   /** Each section's title is an H2; its points are H3s. */
@@ -39,11 +43,30 @@ type PageTemplateProps = {
  * Shared layout for /services/<url> and /areas/<url>. Every block is optional: a block with
  * no content in its file is not rendered, so the editor only fills what they need.
  */
+/** Google rating, Checkatrade rating and the Trading Standards badge, shown near the top of every page. */
+const TrustBar = () => (
+  <div className="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-4 border-t pt-6">
+    <GoogleRating />
+    <a
+      href={settings.checkatrade.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-1.5 text-sm font-medium hover:text-primary"
+    >
+      Checkatrade {settings.checkatrade.rating} / 10 · {settings.checkatrade.reviewCount} reviews
+      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+    </a>
+    <TradingStandardsBadge className="h-12" />
+  </div>
+);
+
 const PageTemplate = ({
   seoTitle,
   seoDescription,
   heading,
   intro,
+  heroImage,
+  heroAlt,
   included = [],
   sections,
   photos,
@@ -58,11 +81,32 @@ const PageTemplate = ({
   <div className="min-h-screen pt-20">
     <Seo title={seoTitle} description={seoDescription} />
 
-    <section className="bg-gradient-to-br from-primary/10 via-background to-background py-16 md:py-20">
+    <section className="bg-gradient-to-br from-primary/10 via-background to-background py-12 md:py-16">
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-3xl md:text-5xl font-bold mb-6 break-words">{heading}</h1>
-          <p className="text-lg md:text-xl text-muted-foreground">{intro}</p>
+        <div className={heroImage ? "grid md:grid-cols-2 gap-10 items-center" : "max-w-4xl mx-auto text-center"}>
+          <div className={heroImage ? "text-center md:text-left" : undefined}>
+            <h1 className="text-3xl md:text-5xl font-bold mb-6 break-words">{heading}</h1>
+            <p className="text-lg md:text-xl text-muted-foreground">{intro}</p>
+            <div
+              className={`mt-8 flex flex-col sm:flex-row gap-3 ${heroImage ? "justify-center md:justify-start" : "justify-center"}`}
+            >
+              <Button asChild size="lg">
+                <Link to="/contact">Request free estimate</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <a href={phoneHref}>Call us today</a>
+              </Button>
+            </div>
+            <TrustBar />
+          </div>
+          {heroImage && (
+            <img
+              src={heroImage}
+              alt={heroAlt}
+              decoding="async"
+              className="aspect-[4/3] w-full rounded-lg object-cover shadow-md"
+            />
+          )}
         </div>
       </div>
     </section>

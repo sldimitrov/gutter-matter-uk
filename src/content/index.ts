@@ -1,8 +1,7 @@
 import type { z } from "zod";
 import {
   aboutSchema,
-  areasSchema,
-  areaPageSchema,
+  areaSchema,
   galleryProjectSchema,
   homeSchema,
   reviewSchema,
@@ -24,7 +23,7 @@ import {
 const files = import.meta.glob<unknown>("/content/*.json", { eager: true, import: "default" });
 const galleryFiles = import.meta.glob<unknown>("/content/gallery/*.json", { eager: true, import: "default" });
 const serviceFiles = import.meta.glob<unknown>("/content/services/*.json", { eager: true, import: "default" });
-const areaPageFiles = import.meta.glob<unknown>("/content/area-pages/*.json", { eager: true, import: "default" });
+const areaFiles = import.meta.glob<unknown>("/content/areas/*.json", { eager: true, import: "default" });
 const reviewFiles = import.meta.glob<unknown>("/content/reviews/*.json", { eager: true, import: "default" });
 
 function parse<S extends z.ZodTypeAny>(schema: S, file: string, data: unknown): z.output<S> {
@@ -45,7 +44,6 @@ const single = <S extends z.ZodTypeAny>(schema: S, name: string) =>
 export const settings = single(settingsSchema, "settings");
 export const home = single(homeSchema, "home");
 export const about = single(aboutSchema, "about");
-export const areas = single(areasSchema, "areas").areas;
 /**
  * Newest first. Reviews without a date come last. The first three are featured on the home page,
  * and they are also the default on a service or area page with no reviews picked.
@@ -89,19 +87,27 @@ export const services = Object.entries(serviceFiles)
   .sort((a, b) => a.position - b.position || byName(a, b));
 assertUniqueUrls("service", services.filter((service) => service.url));
 
-/** Every area page file, drafts included. */
-const allAreaPages = Object.entries(areaPageFiles)
+/**
+ * Every area, in the CMS order (position). These are the chips on the Home, Contact and Company Info
+ * pages, including areas without their own page.
+ */
+export const areas = Object.entries(areaFiles)
   .map(([file, data]) => {
-    const page = parse(areaPageSchema, file.slice(1), data);
-    return { ...page, slug: page.url };
+    const area = parse(areaSchema, file.slice(1), data);
+    return { ...area, slug: area.url };
   })
-  .sort(byName);
-assertUniqueUrls("area", allAreaPages);
+  .sort((a, b) => a.position - b.position || byName(a, b));
+assertUniqueUrls("area", areas.filter((area) => area.url));
 
 /** Services with their own page (published), in the CMS order (/services/<url>). */
 export const servicePages = services.filter((service) => service.published);
-/** Published area pages, A to Z (/areas/<url>). */
-export const areaPages = allAreaPages.filter((page) => page.published);
+/** Areas with their own page (published), in the CMS order (/areas/<url>). */
+export const areaPages = areas.filter((area) => area.published);
+
+/** An area chip links to its own page when that page is published; otherwise it stays a plain chip. */
+export function areaHref(area: { published?: boolean; url?: string }): string | undefined {
+  return area.published && area.url ? `/areas/${area.url}` : undefined;
+}
 
 /** The reviews picked for a page, in the order the editor picked them. Missing files are skipped. */
 export const reviewsFor = (slugs: string[]): Review[] =>

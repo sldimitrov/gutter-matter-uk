@@ -2,13 +2,13 @@ import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Clock, Facebook } from "lucide-react";
 import { GoogleIcon } from "@/components/GoogleRating";
 import { TradingStandardsBadge } from "@/components/TradingStandards";
-import { emailHref, phoneHref, services, serviceHref, settings } from "@/content";
+import { areaHref, areas, emailHref, phoneHref, services, serviceHref, settings } from "@/content";
 
 const Footer = () => {
   return (
     <footer className="bg-foreground text-background">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Company Info */}
           <div>
             <h3 className="text-xl font-bold mb-4">Gutter Matter Ltd</h3>
@@ -78,6 +78,32 @@ const Footer = () => {
                   </li>
                 );
               })}
+            </ul>
+          </div>
+
+          {/* Areas: every area from content/areas, linked where it has its own page */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Areas We Cover</h3>
+            <ul className="space-y-2 text-sm">
+              {areas.map((area) => {
+                const href = areaHref(area);
+                return (
+                  <li key={area.name}>
+                    {href ? (
+                      <Link to={href} className="text-background/80 hover:text-background transition-colors">
+                        {area.name}
+                      </Link>
+                    ) : (
+                      <span className="text-background/80">{area.name}</span>
+                    )}
+                  </li>
+                );
+              })}
+              <li>
+                <Link to="/areas" className="font-medium hover:text-background transition-colors">
+                  All areas →
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -20,6 +20,8 @@ const ServicePage = () => {
       seoDescription={page.seoDescription}
       heading={page.heading}
       intro={page.intro}
+      heroImage={page.heroImage}
+      heroAlt={page.heroAlt}
       included={page.included}
       sections={page.sections}
       photos={page.photos}

@@ -3,7 +3,7 @@ import PageTemplate from "@/components/PageTemplate";
 import NotFound from "./NotFound";
 import { areaPages, galleryProjects, reviewsFor, servicePages } from "@/content";
 
-/** /areas/<url>, built from content/area-pages/<file>.json. */
+/** /areas/<url>, built from the published entries in content/areas/. */
 const AreaPage = () => {
   const { slug } = useParams();
   const page = areaPages.find((p) => p.slug === slug);
@@ -20,6 +20,8 @@ const AreaPage = () => {
       seoDescription={page.seoDescription}
       heading={page.heading}
       intro={page.intro}
+      heroImage={page.heroImage}
+      heroAlt={page.heroAlt}
       sections={page.sections}
       photos={page.photos}
       faq={page.faq}

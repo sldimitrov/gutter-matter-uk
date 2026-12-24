@@ -1,6 +1,8 @@
 {
-  "published": true,
+  "position": 2,
   "name": "Crowborough",
+  "kind": "town",
+  "published": true,
   "url": "crowborough",
   "seoTitle": "Gutter Cleaning & Repairs in Crowborough | Gutter Matter",
   "seoDescription": "Gutter cleaning, repairs and fascia work in Crowborough. Insured, Checkatrade-approved and with a photo report for every job.",
@@ -41,8 +43,6 @@
       "alt": "Gutter cleaning work, example photo"
     }
   ],
-  "projects": [],
-  "showAccreditations": true,
   "faq": [
     {
       "question": "Do you cover Crowborough?",
@@ -52,5 +52,10 @@
       "question": "Can you repair gutters as well as clean them?",
       "answer": "Yes. We do gutter repairs, replacements and fascia and soffit work as well as cleaning."
     }
-  ]
+  ],
+  "projects": [],
+  "reviews": [],
+  "showAccreditations": true,
+  "heroImage": "/assets/album/first/before_after_collage_7.webp",
+  "heroAlt": "Before and after gutter cleaning, example photo"
 }

@@ -28,6 +28,7 @@ const Header = () => {
     { to: "/", label: "Home" },
     { to: "/about", label: "About" },
     { to: "/services", label: "Services" },
+    { to: "/areas", label: "Areas" },
     { to: "/gallery", label: "Gallery" },
     { to: "/reviews", label: "Reviews" },
     { to: "/company-info", label: "Company Info" },
@@ -54,7 +55,7 @@ const Header = () => {
               <Link
                 key={link.to}
                 to={link.to}
-                className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                className={`px-3 whitespace-nowrap py-2 rounded-md text-sm font-medium transition-colors ${
                   location.pathname === link.to
                     ? "text-primary bg-primary/10"
                     : "text-foreground hover:text-primary hover:bg-secondary"

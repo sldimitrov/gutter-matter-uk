@@ -133,11 +133,11 @@ export default defineConfig(({ mode }) => ({
       // The catch-all "*" route has no concrete path, so it is never prerendered on its
       // own. Rendering it at /404 produces dist/404.html, which Vercel serves — with a
       // real 404 status — for any URL that has no matching file.
-      // Service and area pages: one URL per JSON file in their content folder.
+      // Service and area pages: one URL per published JSON file in their content folder.
       return [
         ...paths,
         ...contentPageUrls("services", "/services"),
-        ...contentPageUrls("area-pages", "/areas"),
+        ...contentPageUrls("areas", "/areas"),
         "/404",
       ];
     },

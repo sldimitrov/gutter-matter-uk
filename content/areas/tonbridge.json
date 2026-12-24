@@ -1,6 +1,8 @@
 {
-  "published": true,
+  "position": 3,
   "name": "Tonbridge",
+  "kind": "town",
+  "published": true,
   "url": "tonbridge",
   "seoTitle": "Gutter Cleaning & Repairs in Tonbridge | Gutter Matter",
   "seoDescription": "Gutter cleaning, repairs and fascia work in Tonbridge. Insured, Checkatrade-approved and with a photo report for every job.",
@@ -19,8 +21,6 @@
     }
   ],
   "photos": [],
-  "projects": [],
-  "showAccreditations": false,
   "faq": [
     {
       "question": "Do you cover Tonbridge?",
@@ -30,5 +30,8 @@
       "question": "Can you repair gutters as well as clean them?",
       "answer": "Yes. We do gutter repairs, replacements and fascia and soffit work as well as cleaning."
     }
-  ]
+  ],
+  "projects": [],
+  "reviews": [],
+  "showAccreditations": false
 }

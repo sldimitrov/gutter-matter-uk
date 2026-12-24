@@ -88,14 +88,38 @@ const pageFaq = z.object({ question: text(120), answer: text(400) });
  * One service = one file in content/services/. It is always the box on /services (and on the
  * homepage when "featured"). Turning on "published" also gives it its own page at /services/<url>.
  */
-const URL_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const SERVICE_PAGE_REQUIRED = [
+/** The web address of a page: /services/<url> or /areas/<url>. Empty is allowed for a draft. */
+const pageUrl = z
+  .string()
+  .trim()
+  .max(60, "Must be 60 characters or fewer")
+  .refine((value) => value === "" || /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value), "Use lowercase letters, numbers and hyphens only");
+
+const PAGE_REQUIRED = [
   ["url", "web address"],
   ["seoTitle", "SEO title"],
   ["seoDescription", "SEO description"],
   ["heading", "page heading"],
   ["intro", "introduction"],
 ] as const;
+
+/** The main photo at the top of a page. Empty = no photo (the page shows its text only). */
+const heroImageField = z
+  .string()
+  .trim()
+  .refine((value) => value === "" || /^\/assets\/.+\.(webp|jpe?g|png|avif)$/i.test(value), "Must be an image under /assets/")
+  .default("");
+
+/** A page that is switched on must have everything it needs to be shown and found. */
+function requirePageFields(page: Record<string, unknown>, ctx: z.RefinementCtx) {
+  if (page.heroImage && !page.heroAlt) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["heroAlt"], message: "Describe the main photo (ALT text)" });
+  }
+  if (!page.published) return;
+  for (const [key, label] of PAGE_REQUIRED) {
+    if (!page[key]) ctx.addIssue({ code: z.ZodIssueCode.custom, path: [key], message: `Needed to show the page: ${label}` });
+  }
+}
 
 export const serviceSchema = z
   .object({
@@ -108,15 +132,13 @@ export const serviceSchema = z
     // Off = the box shows without a link. On = the box links to the service page below.
     published: z.boolean().default(false),
     // Web address of the page: /services/<url>. Required when published.
-    url: z
-      .string()
-      .trim()
-      .max(60, "Must be 60 characters or fewer")
-      .refine((value) => value === "" || URL_PATTERN.test(value), "Use lowercase letters, numbers and hyphens only"),
+    url: pageUrl,
     seoTitle: z.string().trim().max(60).default(""),
     seoDescription: z.string().trim().max(160).default(""),
     heading: z.string().trim().max(80).default(""),
     intro: z.string().trim().max(400).default(""),
+    heroImage: heroImageField,
+    heroAlt: z.string().trim().max(200).default(""),
     included: z.array(text(120)).default([]),
     sections: z.array(pageSection).default([]),
     photos: z.array(pagePhoto).default([]),
@@ -127,18 +149,7 @@ export const serviceSchema = z
     reviews: z.array(z.string().trim().min(1)).default([]),
     showAccreditations: z.boolean().default(false),
   })
-  .superRefine((service, ctx) => {
-    if (!service.published) return;
-    for (const [key, label] of SERVICE_PAGE_REQUIRED) {
-      if (!service[key]) ctx.addIssue({ code: z.ZodIssueCode.custom, path: [key], message: `Needed to show the page: ${label}` });
-    }
-  });
-
-export const areaSchema = z.object({
-  name: text(40),
-  kind: z.enum(AREA_KINDS).default("town"),
-});
-export const areasSchema = z.object({ areas: z.array(areaSchema).min(1) });
+  .superRefine(requirePageFields);
 
 /** One file per review in content/reviews/. Newest first; reviews without a date come last. */
 export const reviewSchema = z.object({
@@ -169,37 +180,34 @@ export const galleryProjectSchema = z.object({
 });
 
 /**
- * Area pages (content/area-pages/*.json). The address is the `url` field: "url": "tonbridge" -> /areas/tonbridge.
- * Service pages are part of the service entry above (content/services/*.json).
+ * One area = one file in content/areas/. Every area is a chip on the Home, Contact and Company Info
+ * pages. Turning on "published" also gives it its own page at /areas/<url>.
  */
-const pageFields = {
-  // false = draft: not on the website, not in the sitemap, not linked from other pages.
-  published: z.boolean().default(false),
-  name: text(40),
-  // The web address: /services/<url> or /areas/<url>. Read from here, not from the file name,
-  // so changing it in the CMS changes the page address.
-  url: z
-    .string()
-    .trim()
-    .min(1, "Required")
-    .max(60, "Must be 60 characters or fewer")
-    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Use lowercase letters, numbers and hyphens only, e.g. gutter-cleaning"),
-  seoTitle: text(60),
-  seoDescription: text(160),
-  heading: text(80),
-  intro: text(400),
-  sections: z.array(pageSection).default([]),
-  photos: z.array(pagePhoto).default([]),
-  faq: z.array(pageFaq).default([]),
-  // Gallery project slugs (content/gallery file names) shown as "completed work".
-  projects: z.array(z.string().trim().min(1)).default([]),
-  // Review slugs (content/reviews file names). Empty = the 3 most recent reviews.
-  reviews: z.array(z.string().trim().min(1)).default([]),
-  // Show the Trading Standards and Checkatrade accreditations.
-  showAccreditations: z.boolean().default(false),
-};
-
-export const areaPageSchema = z.object(pageFields);
+export const areaSchema = z
+  .object({
+    // Order of the chips (1 = first).
+    position: z.number().int().min(1).default(99),
+    name: text(40),
+    kind: z.enum(AREA_KINDS).default("town"),
+    // false = draft: no page, and the chip has no link.
+    published: z.boolean().default(false),
+    url: pageUrl,
+    seoTitle: z.string().trim().max(60).default(""),
+    seoDescription: z.string().trim().max(160).default(""),
+    heading: z.string().trim().max(80).default(""),
+    intro: z.string().trim().max(400).default(""),
+    heroImage: heroImageField,
+    heroAlt: z.string().trim().max(200).default(""),
+    sections: z.array(pageSection).default([]),
+    photos: z.array(pagePhoto).default([]),
+    faq: z.array(pageFaq).default([]),
+    // Gallery project slugs (content/gallery file names) shown as "completed work".
+    projects: z.array(z.string().trim().min(1)).default([]),
+    // Review slugs (content/reviews file names). Empty = the 3 most recent reviews.
+    reviews: z.array(z.string().trim().min(1)).default([]),
+    showAccreditations: z.boolean().default(false),
+  })
+  .superRefine(requirePageFields);
 
 export type Settings = z.infer<typeof settingsSchema>;
 export type HomeContent = z.infer<typeof homeSchema>;
