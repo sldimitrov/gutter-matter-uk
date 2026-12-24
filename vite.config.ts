@@ -37,6 +37,46 @@ function contentPageUrls(folder: string, prefix: string): string[] {
     });
 }
 
+/**
+ * Old addresses of published pages ("oldUrls" in content/services and content/areas). Each one
+ * gets a small page that forwards to the current address, so links from Google and elsewhere still work.
+ */
+function oldAddressPages(folder: string, prefix: string): { from: string; to: string }[] {
+  const dir = path.resolve(__dirname, "content", folder);
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((file) => file.endsWith(".json"))
+    .map((file) => JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")))
+    .filter((data) => data.published === true && data.url)
+    .flatMap((data) =>
+      (Array.isArray(data.oldUrls) ? data.oldUrls : []).map((old: string) => ({
+        from: `${prefix}/${old}`,
+        to: `${prefix}/${data.url}`,
+      })),
+    );
+}
+
+/** The forwarding page: sends people and search engines to the current address. Addresses are already validated. */
+function forwardingPage(to: string): string {
+  const target = `${SITE}${to}`;
+  return `<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page moved | Gutter Matter</title>
+<link rel="canonical" href="${target}">
+<meta http-equiv="refresh" content="0; url=${to}">
+<script>location.replace(${JSON.stringify(to)});</script>
+</head>
+<body>
+<p>This page has moved to <a href="${to}">${target}</a>.</p>
+</body>
+</html>
+`;
+}
+
 /** Walk dist/ and turn every emitted .html file into the URL it will be served at. */
 function urlsFromBuild(dir: string, base = ""): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -164,6 +204,14 @@ export default defineConfig(({ mode }) => ({
       );
       console.log(`\n[sitemap] wrote ${urls.length} URLs to dist/sitemap.xml`);
 
+      // Forwarding pages for old addresses. Written after the sitemap, so they are never listed in it.
+      const forwards = [...oldAddressPages("services", "/services"), ...oldAddressPages("areas", "/areas")];
+      for (const { from, to } of forwards) {
+        const file = path.join(dist, `${from}.html`);
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, forwardingPage(to));
+        console.log(`[old address] ${from} -> ${to}`);
+      }
     },
   },
 }));

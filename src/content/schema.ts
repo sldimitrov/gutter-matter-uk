@@ -95,6 +95,11 @@ const pageUrl = z
   .max(60, "Must be 60 characters or fewer")
   .refine((value) => value === "" || /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value), "Use lowercase letters, numbers and hyphens only");
 
+/** Addresses a page used to have. Each one forwards visitors and search engines to the current address. */
+const oldUrlList = z
+  .array(z.string().trim().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Use lowercase letters, numbers and hyphens only"))
+  .default([]);
+
 const PAGE_REQUIRED = [
   ["url", "web address"],
   ["seoTitle", "SEO title"],
@@ -133,6 +138,7 @@ export const serviceSchema = z
     published: z.boolean().default(false),
     // Web address of the page: /services/<url>. Required when published.
     url: pageUrl,
+    oldUrls: oldUrlList,
     seoTitle: z.string().trim().max(60).default(""),
     seoDescription: z.string().trim().max(160).default(""),
     heading: z.string().trim().max(80).default(""),
@@ -192,6 +198,7 @@ export const areaSchema = z
     // false = draft: no page, and the chip has no link.
     published: z.boolean().default(false),
     url: pageUrl,
+    oldUrls: oldUrlList,
     seoTitle: z.string().trim().max(60).default(""),
     seoDescription: z.string().trim().max(160).default(""),
     heading: z.string().trim().max(80).default(""),

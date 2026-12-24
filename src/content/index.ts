@@ -66,6 +66,23 @@ export const galleryProjects: GalleryProject[] = Object.entries(galleryFiles)
 // Optional-looking name: with strictNullChecks off (tsconfig.app.json) Zod types every key as optional.
 const byName = (a: { name?: string }, b: { name?: string }) => (a.name ?? "").localeCompare(b.name ?? "");
 
+/**
+ * Old web addresses (oldUrls) get a page that forwards to the current one (see vite.config.ts).
+ * An old address must not be a live address of any page, nor be listed twice. Fails the build.
+ */
+function assertOldUrls(kind: string, pages: { url?: string; oldUrls?: string[] }[]) {
+  const current = new Set(pages.map((page) => page.url).filter(Boolean));
+  const seen = new Map<string, string>();
+  for (const page of pages) {
+    for (const old of page.oldUrls ?? []) {
+      if (old === page.url) throw new Error(`[content] ${kind} "${page.url}" lists its own address as an old address`);
+      if (current.has(old)) throw new Error(`[content] Old ${kind} address "${old}" is also the address of another page`);
+      if (seen.has(old)) throw new Error(`[content] Old ${kind} address "${old}" is listed on two pages`);
+      seen.set(old, page.url);
+    }
+  }
+}
+
 /** Two pages with the same web address would overwrite each other: fail the build instead. */
 function assertUniqueUrls(kind: string, pages: { url?: string; name?: string }[]) {
   const seen = new Set<string>();
@@ -86,6 +103,7 @@ export const services = Object.entries(serviceFiles)
   })
   .sort((a, b) => a.position - b.position || byName(a, b));
 assertUniqueUrls("service", services.filter((service) => service.url));
+assertOldUrls("service", services);
 
 /**
  * Every area, in the CMS order (position). These are the chips on the Home, Contact and Company Info
@@ -98,6 +116,7 @@ export const areas = Object.entries(areaFiles)
   })
   .sort((a, b) => a.position - b.position || byName(a, b));
 assertUniqueUrls("area", areas.filter((area) => area.url));
+assertOldUrls("area", areas);
 
 /** Services with their own page (published), in the CMS order (/services/<url>). */
 export const servicePages = services.filter((service) => service.published);

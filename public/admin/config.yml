@@ -222,7 +222,14 @@ collections:
         required: false
         maxlength: 60
         pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Use lowercase letters, numbers and hyphens only, e.g. gutter-cleaning"]
-        hint: "The page address, e.g. gutter-cleaning gives /services/gutter-cleaning. Changing it makes the old address stop working until a redirect is set up."
+        hint: "The page address, e.g. gutter-cleaning gives /services/gutter-cleaning. Changing it moves the page, so add the old address under “Old web addresses”."
+      - name: oldUrls
+        label: Old web addresses
+        widget: list
+        required: false
+        label_singular: old address
+        field: { name: address, label: Old address, widget: string, maxlength: 60, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Use lowercase letters, numbers and hyphens only"] }
+        hint: "Addresses this page used to have, e.g. tonbridge-cleaning. Visitors and search engines from those addresses are sent to the new address."
       - name: seoTitle
         label: SEO title
         widget: string
@@ -375,7 +382,14 @@ collections:
         required: false
         maxlength: 60
         pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Use lowercase letters, numbers and hyphens only, e.g. tonbridge"]
-        hint: "The page address, e.g. tonbridge gives /areas/tonbridge. Changing it makes the old address stop working until a redirect is set up."
+        hint: "The page address, e.g. tonbridge gives /areas/tonbridge. Changing it moves the page, so add the old address under “Old web addresses”."
+      - name: oldUrls
+        label: Old web addresses
+        widget: list
+        required: false
+        label_singular: old address
+        field: { name: address, label: Old address, widget: string, maxlength: 60, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Use lowercase letters, numbers and hyphens only"] }
+        hint: "Addresses this page used to have, e.g. tonbridge-cleaning. Visitors and search engines from those addresses are sent to the new address."
       - name: seoTitle
         label: SEO title
         widget: string
