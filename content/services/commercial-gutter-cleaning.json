@@ -1,6 +1,6 @@
 {
-  "position": 12,
-  "name": "Commercial Services",
+  "position": 6,
+  "name": "Commercial Gutter Cleaning",
   "description": "Comprehensive guttering services for commercial properties. Minimal disruption with flexible scheduling to suit your business needs.",
   "icon": "building",
   "featured": false,
@@ -15,5 +15,6 @@
   "photos": [],
   "faq": [],
   "projects": [],
-  "showAccreditations": false
+  "showAccreditations": false,
+  "reviews": []
 }

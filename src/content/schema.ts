@@ -25,6 +25,10 @@ export const SERVICE_ICONS = [
   "building",
   "shield-check",
   "camera",
+  "app-window",
+  "sun",
+  "layers",
+  "bird",
 ] as const;
 
 export const AREA_KINDS = ["town", "city", "county"] as const;
@@ -119,6 +123,8 @@ export const serviceSchema = z
     faq: z.array(pageFaq).default([]),
     // Gallery project slugs (content/gallery file names) shown as "completed work".
     projects: z.array(z.string().trim().min(1)).default([]),
+    // Review slugs (content/reviews file names). Empty = the 3 most recent reviews.
+    reviews: z.array(z.string().trim().min(1)).default([]),
     showAccreditations: z.boolean().default(false),
   })
   .superRefine((service, ctx) => {
@@ -134,12 +140,18 @@ export const areaSchema = z.object({
 });
 export const areasSchema = z.object({ areas: z.array(areaSchema).min(1) });
 
+/** One file per review in content/reviews/. Newest first; reviews without a date come last. */
 export const reviewSchema = z.object({
   name: text(60),
   rating: z.number().int().min(1).max(5),
   text: text(1000),
+  // The date of the Google review, YYYY-MM-DD. Optional, but needed for "most recent" ordering.
+  date: z
+    .string()
+    .trim()
+    .regex(/^(\d{4}-\d{2}-\d{2})?$/, "Must be a date, YYYY-MM-DD")
+    .default(""),
 });
-export const reviewsSchema = z.object({ reviews: z.array(reviewSchema) });
 
 export const galleryProjectSchema = z.object({
   title: text(60),
@@ -181,6 +193,8 @@ const pageFields = {
   faq: z.array(pageFaq).default([]),
   // Gallery project slugs (content/gallery file names) shown as "completed work".
   projects: z.array(z.string().trim().min(1)).default([]),
+  // Review slugs (content/reviews file names). Empty = the 3 most recent reviews.
+  reviews: z.array(z.string().trim().min(1)).default([]),
   // Show the Trading Standards and Checkatrade accreditations.
   showAccreditations: z.boolean().default(false),
 };
@@ -193,5 +207,5 @@ export type AboutContent = z.infer<typeof aboutSchema>;
 export type Service = z.infer<typeof serviceSchema>;
 export type ServiceIcon = (typeof SERVICE_ICONS)[number];
 export type Area = z.infer<typeof areaSchema>;
-export type Review = z.infer<typeof reviewSchema>;
+export type Review = z.infer<typeof reviewSchema> & { slug: string };
 export type GalleryProject = z.infer<typeof galleryProjectSchema> & { slug: string };

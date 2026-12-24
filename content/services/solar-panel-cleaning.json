@@ -1,8 +1,8 @@
 {
   "position": 11,
-  "name": "SkyJac Inspection System",
-  "description": "Advanced inspection camera system for thorough gutter surveys. Provides detailed visual reports of your guttering system's condition.",
-  "icon": "camera",
+  "name": "Solar Panel Cleaning",
+  "description": "Gentle cleaning of solar panels to remove dirt, bird droppings and grime, so they keep generating at their best.",
+  "icon": "sun",
   "featured": false,
   "published": false,
   "url": "",
@@ -15,5 +15,6 @@
   "photos": [],
   "faq": [],
   "projects": [],
+  "reviews": [],
   "showAccreditations": false
 }

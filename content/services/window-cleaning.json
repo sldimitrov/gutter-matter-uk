@@ -1,8 +1,8 @@
 {
-  "position": 8,
-  "name": "Soffit Repair",
-  "description": "Expert soffit repair services to address damage and ensure proper ventilation. Prevents moisture build-up and extends roof lifespan.",
-  "icon": "wind",
+  "position": 9,
+  "name": "Window Cleaning",
+  "description": "Professional window cleaning for homes and businesses across Tunbridge Wells and Kent, finished streak-free.",
+  "icon": "app-window",
   "featured": false,
   "published": false,
   "url": "",
@@ -15,5 +15,6 @@
   "photos": [],
   "faq": [],
   "projects": [],
+  "reviews": [],
   "showAccreditations": false
 }

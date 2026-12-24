@@ -122,6 +122,38 @@ collections:
         hint: You can select several photos at once. Drag to change the order.
 
   # ---------------------------------------------------------------- Services
+  # ---------------------------------------------------------------- Reviews
+  - name: reviews
+    label: Google reviews
+    label_singular: Review
+    description: One entry per Google review. The home page shows the 3 most recent. Service and area pages can pick their own.
+    folder: content/reviews
+    extension: json
+    format: json
+    create: true
+    identifier_field: name
+    slug:
+      template: "{{name}}"
+    summary: "{{name}}"
+    preview_path: /reviews
+    editor:
+      preview: false
+    fields:
+      - { name: name, label: Customer name, widget: string, maxlength: 60, hint: Exactly as shown on Google. }
+      - { name: rating, label: Stars, widget: number, value_type: int, min: 1, max: 5, default: 5 }
+      - name: text
+        label: Review
+        widget: text
+        maxlength: 1000
+        hint: Copy the review word for word from Google — don’t edit it.
+      - name: date
+        label: Date of the review
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        required: false
+        hint: Used to show the most recent reviews first. Leave empty and the review is shown last.
+
   - name: services
     label: Services
     label_singular: Service
@@ -170,6 +202,10 @@ collections:
           - { label: Building, value: building }
           - { label: Shield, value: shield-check }
           - { label: Camera, value: camera }
+          - { label: App window, value: app-window }
+          - { label: Sun, value: sun }
+          - { label: Layers, value: layers }
+          - { label: Bird, value: bird }
       - name: featured
         label: Show on home page
         widget: boolean
@@ -255,6 +291,16 @@ collections:
         multiple: true
         required: false
         hint: Gallery projects shown as completed work on this service's page. Leave empty to hide the section.
+      - name: reviews
+        label: Reviews shown
+        widget: relation
+        collection: reviews
+        value_field: "{{slug}}"
+        search_fields: [name, text]
+        display_fields: [name, rating]
+        multiple: true
+        required: false
+        hint: Reviews shown on this page, in the order you pick. Leave empty to show the 3 most recent reviews.
       - name: showAccreditations
         label: Show accreditations
         widget: boolean
@@ -360,6 +406,16 @@ collections:
         multiple: true
         required: false
         hint: Gallery projects shown as completed work on this page. Leave empty to hide the section.
+      - name: reviews
+        label: Reviews shown
+        widget: relation
+        collection: reviews
+        value_field: "{{slug}}"
+        search_fields: [name, text]
+        display_fields: [name, rating]
+        multiple: true
+        required: false
+        hint: Reviews shown on this page, in the order you pick. Leave empty to show the 3 most recent reviews.
       - name: showAccreditations
         label: Show accreditations
         widget: boolean
@@ -527,22 +583,3 @@ collections:
                   - { label: City, value: city }
                   - { label: County or region, value: county }
 
-      - name: reviews
-        label: Google reviews
-        file: content/reviews.json
-        preview_path: /reviews
-        fields:
-          - name: reviews
-            label: Reviews
-            label_singular: review
-            widget: list
-            summary: "{{name}}"
-            hint: The first 3 are shown on the home page. Only add real reviews from our Google profile.
-            fields:
-              - { name: name, label: Customer name, widget: string, maxlength: 60, hint: Exactly as shown on Google. }
-              - { name: rating, label: Stars, widget: number, value_type: int, min: 1, max: 5, default: 5 }
-              - name: text
-                label: Review
-                widget: text
-                maxlength: 1000
-                hint: Copy the review word for word from Google — don’t edit it.

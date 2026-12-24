@@ -1,8 +1,8 @@
 {
-  "position": 7,
-  "name": "Fascia Replacement",
-  "description": "Complete fascia board replacement and installation. Available in uPVC and timber to match your property's aesthetic.",
-  "icon": "paint-bucket",
+  "position": 12,
+  "name": "Cladding Cleaning",
+  "description": "Safe cleaning of cladding and exterior walls to remove algae, moss and dirt and restore the original look of your property.",
+  "icon": "layers",
   "featured": false,
   "published": false,
   "url": "",
@@ -15,5 +15,6 @@
   "photos": [],
   "faq": [],
   "projects": [],
+  "reviews": [],
   "showAccreditations": false
 }

@@ -20,7 +20,7 @@ import AreaList from "@/components/AreaList";
 import { coverAlt, galleryProjects, home, phoneHref, reviews, serviceHref, services, settings } from "@/content";
 import { serviceIcons } from "@/content/icons";
 
-// The first three reviews in content/reviews.json are the featured ones.
+// The three most recent reviews (content/reviews, newest first) are the featured ones.
 const featuredReviews = reviews.slice(0, 3);
 const featuredServices = services.filter((service) => service.featured);
 // The three newest projects ticked "Show on home page" in the CMS.

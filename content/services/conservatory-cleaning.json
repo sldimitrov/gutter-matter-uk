@@ -1,7 +1,7 @@
 {
-  "position": 6,
-  "name": "Fascia Repair",
-  "description": "Professional fascia board repair to address damage from rot, weather, or pests. Protects your roofline and maintains structural integrity.",
+  "position": 10,
+  "name": "Conservatory Cleaning",
+  "description": "Cleaning of conservatory roofs, glass and frames, removing algae, moss and grime to restore the light and look of the space.",
   "icon": "home",
   "featured": false,
   "published": false,
@@ -15,5 +15,6 @@
   "photos": [],
   "faq": [],
   "projects": [],
+  "reviews": [],
   "showAccreditations": false
 }

@@ -5,7 +5,7 @@ import Seo from "@/components/Seo";
 import ReviewCard from "@/components/ReviewCard";
 import { AccreditationCertificate, TradingStandardsBadge } from "@/components/TradingStandards";
 import { coverAlt, phoneHref, reviews, settings } from "@/content";
-import type { GalleryProject } from "@/content/schema";
+import type { GalleryProject, Review } from "@/content/schema";
 
 // Optional-looking because the project compiles with strictNullChecks off (see tsconfig.app.json).
 type Point = { heading?: string; text?: string };
@@ -28,6 +28,8 @@ type PageTemplateProps = {
   faq: Faq[];
   /** Completed gallery projects picked for this page. */
   projects: GalleryProject[];
+  /** Reviews picked for this page. Empty = the 3 most recent reviews. */
+  pageReviews: Review[];
   showAccreditations: boolean;
   /** Links to other pages on the site, e.g. services on an area page. */
   linkGroups: LinkGroup[];
@@ -47,9 +49,12 @@ const PageTemplate = ({
   photos,
   faq,
   projects,
+  pageReviews,
   showAccreditations,
   linkGroups,
-}: PageTemplateProps) => (
+}: PageTemplateProps) => {
+  const shownReviews = pageReviews.length > 0 ? pageReviews : reviews.slice(0, 3);
+  return (
   <div className="min-h-screen pt-20">
     <Seo title={seoTitle} description={seoDescription} />
 
@@ -182,8 +187,8 @@ const PageTemplate = ({
       <div className="container mx-auto px-4">
         <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">What our customers say</h2>
         <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {reviews.slice(0, 3).map((review) => (
-            <ReviewCard key={review.name} review={review} />
+          {shownReviews.map((review) => (
+            <ReviewCard key={review.slug} review={review} />
           ))}
         </div>
       </div>
@@ -248,6 +253,7 @@ const PageTemplate = ({
       </div>
     </section>
   </div>
-);
+  );
+};
 
 export default PageTemplate;

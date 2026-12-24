@@ -1,6 +1,6 @@
 {
   "position": 1,
-  "name": "Internal Gutter Cleaning",
+  "name": "Gutter Cleaning",
   "description": "Professional internal gutter cleaning up to 4 storeys without scaffolding. Includes inspection camera footage, before/after photos, and comprehensive report for every job.",
   "icon": "droplets",
   "featured": true,
@@ -66,6 +66,9 @@
       "answer": "Not for internal gutter cleaning up to 4 storeys. We use specialist equipment instead."
     }
   ],
-  "projects": ["internal-gutter-cleaning-tunbridge-wells"],
-  "showAccreditations": true
+  "projects": [
+    "internal-gutter-cleaning-tunbridge-wells"
+  ],
+  "showAccreditations": true,
+  "reviews": []
 }

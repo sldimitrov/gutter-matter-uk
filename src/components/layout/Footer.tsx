@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Clock, Facebook } from "lucide-react";
 import { GoogleIcon } from "@/components/GoogleRating";
 import { TradingStandardsBadge } from "@/components/TradingStandards";
-import { emailHref, phoneHref, settings } from "@/content";
+import { emailHref, phoneHref, services, serviceHref, settings } from "@/content";
 
 const Footer = () => {
   return (
@@ -60,15 +60,24 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Services */}
+          {/* Services: every service from content/services, linked where it has its own page */}
           <div>
             <h3 className="text-lg font-semibold mb-4">Our Services</h3>
-            <ul className="space-y-2 text-sm text-background/80">
-              <li>Gutter Cleaning</li>
-              <li>Gutter Repair & Replacement</li>
-              <li>Fascia & Soffit Services</li>
-              <li>Gutter Guard Installation</li>
-              <li>Commercial Services</li>
+            <ul className="space-y-2 text-sm">
+              {services.map((service) => {
+                const href = serviceHref(service);
+                return (
+                  <li key={service.name}>
+                    {href ? (
+                      <Link to={href} className="text-background/80 hover:text-background transition-colors">
+                        {service.name}
+                      </Link>
+                    ) : (
+                      <span className="text-background/80">{service.name}</span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 

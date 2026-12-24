@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import PageTemplate from "@/components/PageTemplate";
 import NotFound from "./NotFound";
-import { areaPages, galleryProjects, servicePages } from "@/content";
+import { areaPages, galleryProjects, reviewsFor, servicePages } from "@/content";
 
 /** /areas/<url>, built from content/area-pages/<file>.json. */
 const AreaPage = () => {
@@ -24,6 +24,7 @@ const AreaPage = () => {
       photos={page.photos}
       faq={page.faq}
       projects={projects}
+      pageReviews={reviewsFor(page.reviews)}
       showAccreditations={page.showAccreditations}
       linkGroups={[
         {

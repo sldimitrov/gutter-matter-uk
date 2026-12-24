@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import PageTemplate from "@/components/PageTemplate";
 import NotFound from "./NotFound";
-import { areaPages, galleryProjects, servicePages } from "@/content";
+import { areaPages, galleryProjects, reviewsFor, servicePages } from "@/content";
 
 /** /services/<url>, built from the published entries in content/services/. */
 const ServicePage = () => {
@@ -25,6 +25,7 @@ const ServicePage = () => {
       photos={page.photos}
       faq={page.faq}
       projects={projects}
+      pageReviews={reviewsFor(page.reviews)}
       showAccreditations={page.showAccreditations}
       linkGroups={[
         {

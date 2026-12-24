@@ -1,5 +1,5 @@
 {
-  "position": 10,
+  "position": 7,
   "name": "Gutter Guard Installation",
   "description": "Professional installation of gutter guards to prevent debris build-up and reduce maintenance needs. Keeps gutters flowing freely year-round.",
   "icon": "shield-check",
@@ -15,5 +15,6 @@
   "photos": [],
   "faq": [],
   "projects": [],
-  "showAccreditations": false
+  "showAccreditations": false,
+  "reviews": []
 }

@@ -5,10 +5,11 @@ import {
   areaPageSchema,
   galleryProjectSchema,
   homeSchema,
-  reviewsSchema,
+  reviewSchema,
   serviceSchema,
   settingsSchema,
   type GalleryProject,
+  type Review,
 } from "./schema";
 
 /**
@@ -24,6 +25,7 @@ const files = import.meta.glob<unknown>("/content/*.json", { eager: true, import
 const galleryFiles = import.meta.glob<unknown>("/content/gallery/*.json", { eager: true, import: "default" });
 const serviceFiles = import.meta.glob<unknown>("/content/services/*.json", { eager: true, import: "default" });
 const areaPageFiles = import.meta.glob<unknown>("/content/area-pages/*.json", { eager: true, import: "default" });
+const reviewFiles = import.meta.glob<unknown>("/content/reviews/*.json", { eager: true, import: "default" });
 
 function parse<S extends z.ZodTypeAny>(schema: S, file: string, data: unknown): z.output<S> {
   if (data === undefined) throw new Error(`[content] Missing file ${file}`);
@@ -44,8 +46,16 @@ export const settings = single(settingsSchema, "settings");
 export const home = single(homeSchema, "home");
 export const about = single(aboutSchema, "about");
 export const areas = single(areasSchema, "areas").areas;
-/** In display order — the first three are featured on the home page. */
-export const reviews = single(reviewsSchema, "reviews").reviews;
+/**
+ * Newest first. Reviews without a date come last. The first three are featured on the home page,
+ * and they are also the default on a service or area page with no reviews picked.
+ */
+export const reviews: Review[] = Object.entries(reviewFiles)
+  .map(([file, data]) => ({
+    ...parse(reviewSchema, file.slice(1), data),
+    slug: file.split("/").pop()!.replace(/\.json$/, ""),
+  }))
+  .sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.name.localeCompare(b.name));
 
 /** Newest first. */
 export const galleryProjects: GalleryProject[] = Object.entries(galleryFiles)
@@ -92,6 +102,10 @@ assertUniqueUrls("area", allAreaPages);
 export const servicePages = services.filter((service) => service.published);
 /** Published area pages, A to Z (/areas/<url>). */
 export const areaPages = allAreaPages.filter((page) => page.published);
+
+/** The reviews picked for a page, in the order the editor picked them. Missing files are skipped. */
+export const reviewsFor = (slugs: string[]): Review[] =>
+  slugs.map((slug) => reviews.find((review) => review.slug === slug)).filter(Boolean);
 
 /** A service box links to its own page when that page is published; otherwise it stays a plain box. */
 export function serviceHref(service: { published?: boolean; url?: string }): string | undefined {

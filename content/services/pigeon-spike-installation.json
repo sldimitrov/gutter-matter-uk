@@ -1,8 +1,8 @@
 {
-  "position": 9,
-  "name": "Soffit Replacement",
-  "description": "Full soffit replacement and installation services. Available in various materials and finishes to complement your property.",
-  "icon": "building",
+  "position": 13,
+  "name": "Pigeon Spike Installation",
+  "description": "Installation of pigeon spikes and deterrents on ledges and roofs, keeping birds away from your gutters and property.",
+  "icon": "bird",
   "featured": false,
   "published": false,
   "url": "",
@@ -15,5 +15,6 @@
   "photos": [],
   "faq": [],
   "projects": [],
+  "reviews": [],
   "showAccreditations": false
 }
